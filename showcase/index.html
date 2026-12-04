@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link: Connection Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, honest; a student's project presented to professionals
+   IDEA: a well-kept field notebook of people and conversations, the app's own paper and ink
+   PICTURE: the real app, framed as a browser window, large in the first screen
+   COLOUR and TYPE: Link's own forest green on warm paper, ochre accent; Newsreader titles, Inter body
+   LAYOUT: hero with screenshot; gallery scroller; principles; build facts; advice questions */
+:root{color-scheme:light dark;
+ --bg:light-dark(#e9e7df,#111a16);--sheet:light-dark(#f8f6ef,#19261f);--well:light-dark(#efeee5,#213027);
+ --ink:light-dark(#273e35,#ecebdb);--muted:light-dark(#5c665a,#a4b19e);--line:light-dark(#d5d8ca,#2d3d33);
+ --accent:light-dark(#285b47,#9cc7a8);--deep:#194533;--ochre:light-dark(#9c6440,#d79b74);--on:#fffef7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.04}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin-bottom:14px}
+h3{font-size:23px;line-height:1.2;margin-bottom:6px}
+p{margin:0 0 12px;max-width:64ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.sheet{background:var(--sheet)}
+.lede{font-size:18px;color:var(--muted)}
+.mark{display:flex;align-items:center;gap:10px;font:500 26px/1 Newsreader,serif;margin-bottom:28px}
+.mark svg{width:34px;height:34px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:6px 12px;font-size:14px}
+.frame{border-radius:14px;overflow:hidden;background:var(--sheet);border:1px solid var(--line);box-shadow:0 24px 50px -24px rgba(25,69,51,.45)}
+.bar{display:flex;gap:6px;padding:10px 12px;background:var(--well);border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.frame img{display:block;width:100%;height:auto}
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 20px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78%,760px);scroll-snap-align:start;margin:0}
+.gal figcaption{padding:14px 2px 0}
+.gal figcaption b{font-weight:600}
+.navrow{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.btns{display:flex;gap:8px}
+button{font:500 15px Inter,sans-serif;min-height:44px;min-width:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card p{color:var(--muted);margin:0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0}
+.facts div{background:var(--sheet);padding:18px}
+.facts b{display:block;font:400 34px/1.1 Newsreader,serif;color:var(--accent)}
+.facts span{font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px}
+.ask{background:var(--deep);color:var(--on)}
+.ask h2{color:var(--on)}
+.ask ol{counter-reset:q;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.ask li{counter-increment:q;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;font-size:18px;border-top:1px solid rgba(255,254,247,.2);padding-top:14px;margin:0}
+.ask li::before{content:counter(q);font:400 30px/1 Newsreader,serif;color:#e8b08d}
+.note{font-size:14px;color:var(--muted)}
+.ask .note{color:#c9d6c8}
+@media(max-width:820px){.hero,.two{grid-template-columns:1fr}.gal figure{flex-basis:88%}}
+@media(prefers-reduced-motion:no-preference){.gal{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<section class="band">
+ <div class="wrap hero">
+  <div>
+   <div class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#285b47"/><path d="M14 27c-4-3-4-11 1-13s7 4 5 9-1 8 3 8 6-6 4-13" fill="none" stroke="#fffef7" stroke-width="3" stroke-linecap="round"/></svg>Link</div>
+   <h1>A private studio for building professional relationships.</h1>
+   <p class="lede" style="margin-top:18px">Link helps students and early-career people find someone to talk to, prepare for the conversation, and follow up well afterwards. You remain the one who reaches out. Link helps you prepare.</p>
+   <div class="chips"><span class="chip">Python &amp; FastAPI</span><span class="chip">SQLite, local-first</span><span class="chip">199 automated tests</span><span class="chip">AI-assisted, budget-capped</span></div>
+  </div>
+  <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="08-person.jpg" alt="Link's People page showing a contact, Jordan Abara, with how you know each other, actions to log or prepare a message, and the next step" width="1600" height="1000"></div>
+ </div>
+</section>
+
+<section class="band sheet">
+ <div class="wrap">
+  <div class="navrow">
+   <div><h2>A walk through the app</h2><p class="note">Screens from the built-in demo mode: fictional people, canned AI replies, separate database.</p></div>
+   <div class="btns"><button id="prev" aria-label="Previous screen">←</button><button id="next" aria-label="Next screen">→</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="App screenshots"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>The problem it addresses</h2>
+  <p class="lede">Networking advice tells students to "reach out", but the hard parts come before and after the message: who to contact, why, what to say, and remembering what was promised. Most tools for this are either CRMs built for sales teams or AI that writes generic messages for you.</p>
+  <div class="grid">
+   <div class="card"><h3>You stay in control</h3><p>Link never browses or operates LinkedIn and never sends messages. It proposes, and you decide what becomes a person, a note, or a task.</p></div>
+   <div class="card"><h3>Honest by design</h3><p>Every claim about your work lives in an Evidence list with a status. Drafts are checked against it, so the AI can't inflate your experience.</p></div>
+   <div class="card"><h3>Private by default</h3><p>Data stays on your laptop. Imports (LinkedIn CSV, message excerpts, calendar files) are parsed locally and reviewed before saving.</p></div>
+   <div class="card"><h3>Cost-aware AI</h3><p>A spending ledger with a $16 hard stop and a daily cap. Mock mode runs everything with no AI calls at all.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sheet">
+ <div class="wrap two">
+  <div>
+   <h2>How it's built</h2>
+   <div class="facts">
+    <div><b>~3,800</b><span>lines of Python</span></div>
+    <div><b>199</b><span>passing tests</span></div>
+    <div><b>16</b><span>backend modules</span></div>
+    <div><b>v5</b><span>database schema, additive upgrades</span></div>
+   </div>
+   <ul>
+    <li><b>Backend:</b> Python, FastAPI and SQLite, run as a local web app.</li>
+    <li><b>Frontend:</b> plain HTML, CSS and JavaScript, with light and dark themes and keyboard support.</li>
+    <li><b>AI layer:</b> a gateway with mock, live and off modes, an outbound allowlist, and prompt-injection tests.</li>
+    <li><b>Ranking:</b> scores open tasks to pick one recommended next step for the Today page.</li>
+    <li><b>Security:</b> one-time login link, localhost-only server, API key kept in the macOS Keychain.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Where it stands</h2>
+   <ul>
+    <li>Working: guided onboarding, People, Quick log, Import, Roles, Evidence, Drafts, Today.</li>
+    <li>Single user, desktop browser. A phone layout is deferred.</li>
+    <li>Tested on Linux with mock AI. A live AI provider call and macOS/Safari have not been tested yet.</li>
+    <li>Design decisions are logged with their reasoning (D1 to D37).</li>
+   </ul>
+   <h3 style="margin-top:28px">What I'm practising</h3>
+   <p>Product thinking, turning messy inputs (CSV exports, calendar files, notes) into clean records, data privacy, and testing. These are the skills I want to bring into data analytics.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band ask">
+ <div class="wrap">
+  <h2>Where I'd value your advice</h2>
+  <ol>
+   <li>Would you use something like this, or recommend it to a new hire or intern? What would stop you?</li>
+   <li>Which part sounds most useful: finding who to talk to, preparing, or following up?</li>
+   <li>What would make this a stronger portfolio piece for a data analytics role? For example, a dashboard of my networking activity or an analysis of imported connections.</li>
+   <li>How would a team at IBM think about the privacy and AI choices here?</li>
+   <li>Who else should I show this to?</li>
+  </ol>
+ </div>
+</section>
+
+<script>
+{
+const shots=[
+ ["01-start.jpg","Guided start","First run asks what's on your mind: find a starting point, approach someone, or make sense of an encounter. No contacts or résumé needed."],
+ ["02-today.jpg","Today","One recommended next step, chosen by a ranking model, with the reasoning a click away. Focus sessions are optional."],
+ ["03-people.jpg","People","A directory of contacts grouped by relationship stage: want to meet, getting acquainted, stay in touch."],
+ ["08-person.jpg","A person in context","How you know them, past conversations and the next step, with help preparing a message or follow-up."],
+ ["04-quick-log.jpg","Quick log","Capture a conversation fast, even with a fuzzy date or no name yet. It saves locally as you type."],
+ ["05-import.jpg","Import","LinkedIn connections CSV, chosen message excerpts and calendar files, parsed on your machine and reviewed first."],
+ ["07-evidence.jpg","Evidence","What you can truthfully say about your work, with numbers, status and approved uses. Drafts are checked against it."],
+ ["06-roles.jpg","Roles","Track opportunities: who you're talking to, the job posting, the next action and the outcome, with undo."]
+];
+const g=document.getElementById('gal');
+g.innerHTML=shots.map(([f,t,c])=>`<figure><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="${f}" alt="${t} screen" loading="lazy" width="1600" height="1000"></div><figcaption><b>${t}.</b> ${c}</figcaption></figure>`).join('');
+const step=d=>{const w=g.querySelector('figure').offsetWidth+20;g.scrollBy({left:d*w})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
+</body>
+</html>
