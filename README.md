@@ -108,7 +108,9 @@ Keyboard: Tab reaches everything, a "Skip to main content" link comes first, Ent
 
 ## Test results
 
-`199 passed` on Linux, Python 3.12, 2026-11-13. Not yet run on macOS. Coverage by acceptance criterion:
+`199 passed` on Linux, Python 3.11, 3.12 and 3.13, 2026-12-05. GitHub Actions now runs the suite on every
+push and pull request, on Linux and macOS (`.github/workflows/tests.yml`). How tests are written here is in
+`TESTING.md`. Coverage by acceptance criterion:
 
 | Criterion | Tests |
 |---|---|

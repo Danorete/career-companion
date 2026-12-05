@@ -8,3 +8,10 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## Testing
+
+Read `TESTING.md` before writing or changing a test. In short: run `python -m pytest -q` and keep it green;
+every bug fix gets a test that fails without the fix; never call the real AI provider (use the `mock_ai`
+fixture); all test data is invented; when you write a test, break the code on purpose and confirm the test
+fails before keeping it. CI (`.github/workflows/tests.yml`) runs the suite on every push and pull request.
