@@ -52,3 +52,24 @@ corrected. Syntax and whitespace checks passed. No real-provider calls were made
 
 ### Today / Import differentiation
 199 Python tests pass. Updated `check_first_clicks_browser.py` verifies a real recommended action and compact shortcuts on Today at 1470×956 and 1280×800, absence of the import catalogue on Today, all three source tabs on Import, direct import/logging/preparation links, onboarding bypass and a guided no-contacts empty state. Today/Import screenshots visually inspected. Existing quality-of-life and Studio browser scripts pass with temporary synthetic records and mock AI, no JS errors. No macOS/Safari or real-provider calls in this update. Syntax and whitespace checks pass. Graphify update attempted but executable is unavailable.
+
+## First live call (2026-12-05)
+
+Run by the maintainer on macOS, in a temporary data folder (`COMPANION_DATA_DIR`), with
+`COMPANION_AI_MODE=live`, a key saved with `companion set-key`, and a dedicated Console workspace with a $20
+spend limit.
+
+- `companion set-key` stored the key in the macOS Keychain and live mode read it back. This is the first run
+  of the app on macOS.
+- One chat message: "What should I focus on this week?" The reply was a real model reply (not labelled
+  mock). With an empty data folder it said it had no goals, recommendations or evidence to go on, suggested
+  one low-effort outreach step, and asked what the user is trying to move forward. It did not invent people,
+  goals or history. Pass.
+- Activity log: `ai_call type=companion_turn model=claude-sonnet-5-5 in=117 out=209 cost_usd=0.00561`.
+  Uncached input and output alone price at $0.00232; the remaining $0.00329 matches about 1,300 tokens of
+  prompt-cache writes at $2.50/MTok, which the log line does not show. This is an inference from the prices,
+  not a reading of the ledger.
+
+Still open: compare $0.00561 with the Console's usage page; run drafting, comparison, Quick log, connection
+planning and extraction live; Safari. The account also holds promotional credits; whether the workspace
+spend limit counts credit-funded usage is not known.
