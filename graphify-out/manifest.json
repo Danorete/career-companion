@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "pyproject.toml": {
-    "mtime": 1795023025.4432936,
-    "seen": 1796488703.060954,
+    "mtime": 1796495082.554676,
+    "seen": 1796495095.828732,
     "ast_hash": "506930280be8031b306b78a9d980ba04",
     "semantic_hash": ""
   },
@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "src/companion/app.py": {
-    "mtime": 1796487093.0894752,
-    "seen": 1796488703.060964,
-    "ast_hash": "969ebab62e0d99790861c1cb97908e06",
+    "mtime": 1796495212.21222,
+    "seen": 1796495234.477289,
+    "ast_hash": "641d4d6c14b56d48d52441ec1b49d0ec",
     "semantic_hash": ""
   },
   "src/companion/budget.py": {
@@ -36,14 +36,14 @@
     "semantic_hash": ""
   },
   "src/companion/cli.py": {
-    "mtime": 1796494668.305894,
-    "seen": 1796494743.015821,
+    "mtime": 1796495082.5589225,
+    "seen": 1796495095.8287868,
     "ast_hash": "5e1b0b8049d9d38daa572d1e2c5cf2ad",
     "semantic_hash": ""
   },
   "src/companion/config.py": {
-    "mtime": 1795023025.444269,
-    "seen": 1796488703.0609658,
+    "mtime": 1796495082.559133,
+    "seen": 1796495095.8287969,
     "ast_hash": "42ff06c9f28ef63afb0f3325fe07fe34",
     "semantic_hash": ""
   },
@@ -54,14 +54,14 @@
     "semantic_hash": ""
   },
   "src/companion/db.py": {
-    "mtime": 1796494766.25977,
-    "seen": 1796494784.268783,
-    "ast_hash": "4a3c4d306443ed6369227574a75a09af",
+    "mtime": 1796495182.4890332,
+    "seen": 1796495234.477351,
+    "ast_hash": "06911f7ea70b810b9a5cd8477988a1b0",
     "semantic_hash": ""
   },
   "src/companion/keys.py": {
-    "mtime": 1795023025.444481,
-    "seen": 1796488703.0609689,
+    "mtime": 1796495082.5599995,
+    "seen": 1796495095.828811,
     "ast_hash": "586c6d1d1efbf0b9f80dbb5edfa71a94",
     "semantic_hash": ""
   },
@@ -72,20 +72,20 @@
     "semantic_hash": ""
   },
   "src/companion/security.py": {
-    "mtime": 1794950828.5579953,
-    "seen": 1796488703.060972,
+    "mtime": 1796495082.5604663,
+    "seen": 1796495095.828876,
     "ast_hash": "1212a09f0c3ab28e3071195faca83e1b",
     "semantic_hash": ""
   },
   "src/companion/services.py": {
-    "mtime": 1795130524.7880905,
-    "seen": 1796488703.0609732,
-    "ast_hash": "9bc91c8185fb019ee54a218d9acad062",
+    "mtime": 1796495184.0979133,
+    "seen": 1796495234.477466,
+    "ast_hash": "1c19f7d8aa2bff9809d50577b4f84479",
     "semantic_hash": ""
   },
   "src/companion/static/app.js": {
-    "mtime": 1795130524.7884188,
-    "seen": 1796488703.0609732,
+    "mtime": 1796495082.5614107,
+    "seen": 1796495095.828877,
     "ast_hash": "7df0cf48638eec1f86f6253b39c84a1e",
     "semantic_hash": ""
   },
@@ -96,8 +96,8 @@
     "semantic_hash": ""
   },
   "src/companion/store.py": {
-    "mtime": 1795023025.446425,
-    "seen": 1796488703.060977,
+    "mtime": 1796495082.5641954,
+    "seen": 1796495095.828894,
     "ast_hash": "196284eafcc36b59c85c8fb56576f4c7",
     "semantic_hash": ""
   },
@@ -126,8 +126,8 @@
     "semantic_hash": ""
   },
   "tests/test_budget.py": {
-    "mtime": 1796494751.9118328,
-    "seen": 1796494784.269057,
+    "mtime": 1796495082.5647786,
+    "seen": 1796495095.8289332,
     "ast_hash": "069661759b803697f473a842b9dcb73b",
     "semantic_hash": ""
   },
@@ -138,8 +138,8 @@
     "semantic_hash": ""
   },
   "tests/test_security.py": {
-    "mtime": 1795023025.4470522,
-    "seen": 1796488703.060989,
+    "mtime": 1796495082.5662014,
+    "seen": 1796495095.829026,
     "ast_hash": "67b47fe95c5ae858280787e6e3747a17",
     "semantic_hash": ""
   },
@@ -162,27 +162,27 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796494751.9107223,
-    "seen": 1796494784.269291,
+    "mtime": 1796495082.5436304,
+    "seen": 1796495095.829074,
     "ast_hash": "df61c4d5af39c180a3ec3f122c46c4f1",
     "semantic_hash": ""
   },
   "DECISIONS.md": {
-    "mtime": 1796494751.9109728,
-    "seen": 1796494784.269291,
-    "ast_hash": "0762d36a9c704b624ff3a653e15ee703",
+    "mtime": 1796495233.3488371,
+    "seen": 1796495234.477866,
+    "ast_hash": "83e2b65c75b07d8fdcd6dbce07d8d433",
     "semantic_hash": ""
   },
   "PROGRESS.md": {
-    "mtime": 1796487093.080544,
-    "seen": 1796488703.0609941,
+    "mtime": 1796495082.5448942,
+    "seen": 1796495095.8290749,
     "ast_hash": "84b9c34006c268760a89cac6aaac4c2c",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796494782.0932963,
-    "seen": 1796494784.2693079,
-    "ast_hash": "0396894feba263fc759c5bcfb811ecf0",
+    "mtime": 1796495233.3428283,
+    "seen": 1796495234.4778829,
+    "ast_hash": "8e68a2ac8ca1ebb39f85947ffe594d70",
     "semantic_hash": ""
   },
   "src/companion/static/fonts/LICENSE-Inter.txt": {
@@ -198,14 +198,14 @@
     "semantic_hash": ""
   },
   "src/companion/static/index.html": {
-    "mtime": 1795130524.7890363,
-    "seen": 1796488703.061016,
+    "mtime": 1796495082.562076,
+    "seen": 1796495095.829184,
     "ast_hash": "ef16b03a4b78b742dc3e42691956ed23",
     "semantic_hash": ""
   },
   "src/companion/static/login.html": {
-    "mtime": 1795113108.4511557,
-    "seen": 1796488703.061016,
+    "mtime": 1796495082.5628917,
+    "seen": 1796495095.829185,
     "ast_hash": "73c8a0e5cce0da0005b3a6d2eb1f6638",
     "semantic_hash": ""
   },
@@ -222,20 +222,20 @@
     "semantic_hash": ""
   },
   "scripts/check_avatar_browser.py": {
-    "mtime": 1795130524.7865782,
-    "seen": 1796488703.0609548,
+    "mtime": 1796495082.554952,
+    "seen": 1796495095.828732,
     "ast_hash": "712ec06c652b736788380253034325c1",
     "semantic_hash": ""
   },
   "scripts/check_connection_browser.py": {
-    "mtime": 1795111446.4796305,
-    "seen": 1796488703.060956,
+    "mtime": 1796495082.5557215,
+    "seen": 1796495095.828734,
     "ast_hash": "2dc51c63c4b8f5d409843ce21d0453f8",
     "semantic_hash": ""
   },
   "scripts/check_first_clicks_browser.py": {
-    "mtime": 1795111446.4798086,
-    "seen": 1796488703.060957,
+    "mtime": 1796495082.555969,
+    "seen": 1796495095.8287349,
     "ast_hash": "9cdcb2dbe678b16214b0848311829e38",
     "semantic_hash": ""
   },
@@ -246,20 +246,20 @@
     "semantic_hash": ""
   },
   "scripts/check_people_browser.py": {
-    "mtime": 1795111446.480209,
-    "seen": 1796488703.06096,
+    "mtime": 1796495082.5571265,
+    "seen": 1796495095.828748,
     "ast_hash": "89c91fa2f9e5c03b22209a5418c54456",
     "semantic_hash": ""
   },
   "scripts/check_qol_browser.py": {
-    "mtime": 1795107329.0088866,
-    "seen": 1796488703.06096,
+    "mtime": 1796495082.5573843,
+    "seen": 1796495095.828748,
     "ast_hash": "58bc3388ce7a148c28adc07cbfa5bd83",
     "semantic_hash": ""
   },
   "scripts/check_studio_browser.py": {
-    "mtime": 1795111446.4803798,
-    "seen": 1796488703.060961,
+    "mtime": 1796495082.5576372,
+    "seen": 1796495095.828749,
     "ast_hash": "d4db3e983ee21f54b0ce092ebd55dc05",
     "semantic_hash": ""
   },
@@ -282,20 +282,20 @@
     "semantic_hash": ""
   },
   "src/companion/static/connection-workflows.js": {
-    "mtime": 1795130524.7888339,
-    "seen": 1796488703.0609741,
+    "mtime": 1796495082.5618768,
+    "seen": 1796495095.8288782,
     "ast_hash": "1bb8a74ec0513dbaae3b8e9f87397f80",
     "semantic_hash": ""
   },
   "src/companion/static/link-guide.js": {
-    "mtime": 1795130524.7891665,
-    "seen": 1796488703.060975,
+    "mtime": 1796495082.5622501,
+    "seen": 1796495095.828879,
     "ast_hash": "b1f248a09623e5c02927833268669a8c",
     "semantic_hash": ""
   },
   "src/companion/static/network-sources.js": {
-    "mtime": 1795023025.4456768,
-    "seen": 1796488703.060976,
+    "mtime": 1796495082.563103,
+    "seen": 1796495095.828893,
     "ast_hash": "120c1425e6f861c9e540d27793a88776",
     "semantic_hash": ""
   },
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "tests/test_people.py": {
-    "mtime": 1794950828.5594094,
-    "seen": 1796488703.060988,
-    "ast_hash": "cdc3c8757f4e724e617e303b8af13c91",
+    "mtime": 1796495152.0615492,
+    "seen": 1796495234.477772,
+    "ast_hash": "f41d79efb63a2cac8e5c31c856a1cc71",
     "semantic_hash": ""
   },
   "tests/test_record_context.py": {
@@ -354,14 +354,14 @@
     "semantic_hash": ""
   },
   "HANDOFF.md": {
-    "mtime": 1796487093.0804076,
-    "seen": 1796488703.060993,
+    "mtime": 1796495082.5445492,
+    "seen": 1796495095.8290749,
     "ast_hash": "b8f160929a28b6ad4d998e82a11262db",
     "semantic_hash": ""
   },
   "VALIDATION.md": {
-    "mtime": 1796494759.6024675,
-    "seen": 1796494784.269309,
+    "mtime": 1796495082.5458324,
+    "seen": 1796495095.829077,
     "ast_hash": "fa40e8169fafb7e6d5276d3e5caeeec0",
     "semantic_hash": ""
   },
@@ -402,8 +402,8 @@
     "semantic_hash": ""
   },
   "scripts/check_user_mode_browser.py": {
-    "mtime": 1795130524.787374,
-    "seen": 1796488703.060961,
+    "mtime": 1796495082.5578966,
+    "seen": 1796495095.828749,
     "ast_hash": "4426c315b6c8c568dd75408af9d6e273",
     "semantic_hash": ""
   },
@@ -456,20 +456,20 @@
     "semantic_hash": ""
   },
   "scripts/check_calendar_browser.py": {
-    "mtime": 1795111446.479263,
-    "seen": 1796488703.0609548,
+    "mtime": 1796495082.5552018,
+    "seen": 1796495095.828733,
     "ast_hash": "b82dec8f7b9aec82c140fc49692e2c37",
     "semantic_hash": ""
   },
   "src/companion/connectors.py": {
-    "mtime": 1794951689.6663299,
-    "seen": 1796488703.0609658,
+    "mtime": 1796495082.5593364,
+    "seen": 1796495095.828798,
     "ast_hash": "022ca6bd079f7a392350a41f090da988",
     "semantic_hash": ""
   },
   "src/companion/encounters.py": {
-    "mtime": 1794947839.2365875,
-    "seen": 1796488703.060968,
+    "mtime": 1796495082.55965,
+    "seen": 1796495095.82881,
     "ast_hash": "fc15fa025b6d25854a5b950b8e6371bb",
     "semantic_hash": ""
   },
@@ -480,1227 +480,195 @@
     "semantic_hash": ""
   },
   "tests/test_checkins.py": {
-    "mtime": 1794950828.5589645,
-    "seen": 1796488703.060981,
-    "ast_hash": "9a0152b1260231ad8344a8e3953cb592",
+    "mtime": 1796495152.0619483,
+    "seen": 1796495234.477653,
+    "ast_hash": "08cb505d58b8463f296d0293e33de8c1",
     "semantic_hash": ""
   },
   "scripts/check_nudges_browser.py": {
-    "mtime": 1794947839.2358136,
-    "seen": 1796488703.0609589,
+    "mtime": 1796495082.5567923,
+    "seen": 1796495095.828747,
     "ast_hash": "482f941b8364e59216e943744da593d1",
     "semantic_hash": ""
   },
   "src/companion/nudge_agent.py": {
-    "mtime": 1794947839.2366571,
-    "seen": 1796488703.060971,
+    "mtime": 1796495082.560325,
+    "seen": 1796495095.8288481,
     "ast_hash": "e07b6ee6bbd46086d609c6cbaa2a1983",
     "semantic_hash": ""
   },
   "src/companion/nudges.py": {
-    "mtime": 1794947839.2367272,
-    "seen": 1796488703.060971,
+    "mtime": 1796495082.5603826,
+    "seen": 1796495095.8288488,
     "ast_hash": "ac6dec49e9462b85922a88c7a96e7fc2",
     "semantic_hash": ""
   },
   "tests/test_nudges.py": {
-    "mtime": 1794947839.237518,
-    "seen": 1796488703.060987,
+    "mtime": 1796495082.5659096,
+    "seen": 1796495095.8289979,
     "ast_hash": "b29ac01370e453146404dfca090bb959",
     "semantic_hash": ""
   },
   "scripts/check_launcher_end_to_end.py": {
-    "mtime": 1796487093.0893114,
-    "seen": 1796488703.060958,
+    "mtime": 1796495082.556483,
+    "seen": 1796495095.828736,
     "ast_hash": "ebe49305797d65903af86ff05b8b1664",
     "semantic_hash": ""
   },
   "src/companion/launcher.py": {
-    "mtime": 1796487093.0900323,
-    "seen": 1796488703.0609689,
+    "mtime": 1796495082.5601912,
+    "seen": 1796495095.828811,
     "ast_hash": "3327ba502e016ba1ac24bcab7bb13eaf",
     "semantic_hash": ""
   },
   "tests/test_launcher.py": {
-    "mtime": 1796487093.0901568,
-    "seen": 1796488703.060985,
+    "mtime": 1796495082.5656235,
+    "seen": 1796495095.82898,
     "ast_hash": "8765f4b002de914f28b4d9344c1f1b80",
     "semantic_hash": ""
   },
   "scripts/check_companion_browser.py": {
-    "mtime": 1795130524.786968,
-    "seen": 1796488703.060956,
+    "mtime": 1796495082.555463,
+    "seen": 1796495095.828734,
     "ast_hash": "e75551bd6bc4b9b3d46b1fe1209e807d",
     "semantic_hash": ""
   },
   "scripts/check_guide_browser.py": {
-    "mtime": 1795130524.787111,
-    "seen": 1796488703.060957,
+    "mtime": 1796495082.5562541,
+    "seen": 1796495095.8287349,
     "ast_hash": "df59f3e1b007786a975fc33749b2a08f",
     "semantic_hash": ""
   },
   "scripts/check_mail_browser.py": {
-    "mtime": 1794950828.5566733,
-    "seen": 1796488703.060958,
+    "mtime": 1796495082.55673,
+    "seen": 1796495095.828736,
     "ast_hash": "279918abe50b477145c6d6383a950dda",
     "semantic_hash": ""
   },
   "scripts/check_walkthrough_browser.py": {
-    "mtime": 1795130524.787461,
-    "seen": 1796488703.060962,
+    "mtime": 1796495082.5581563,
+    "seen": 1796495095.8287501,
     "ast_hash": "dcc04cb6ad19da51519e7ce2c145d9d3",
     "semantic_hash": ""
   },
   "scripts/check_web_browser.py": {
-    "mtime": 1795130524.787578,
-    "seen": 1796488703.060962,
+    "mtime": 1796495082.558434,
+    "seen": 1796495095.8287501,
     "ast_hash": "2bf113e7c629468219abdd5b01cb856b",
     "semantic_hash": ""
   },
   "src/companion/guide.py": {
-    "mtime": 1795107329.009223,
-    "seen": 1796488703.060968,
+    "mtime": 1796495082.559795,
+    "seen": 1796495095.82881,
     "ast_hash": "87e926a0aa1fbccd239375dc4387d936",
     "semantic_hash": ""
   },
   "src/companion/mailbook.py": {
-    "mtime": 1794950828.5578961,
-    "seen": 1796488703.06097,
+    "mtime": 1796495082.5602756,
+    "seen": 1796495095.8288121,
     "ast_hash": "5fe6985a2c79776fee795d9f0190a5ce",
     "semantic_hash": ""
   },
   "src/companion/static/connection-guide.js": {
-    "mtime": 1795130524.7886972,
-    "seen": 1796488703.0609741,
+    "mtime": 1796495082.561647,
+    "seen": 1796495095.828877,
     "ast_hash": "ac8e5c4e24be541e9f1424b1e318cbe2",
     "semantic_hash": ""
   },
   "src/companion/static/link-start.js": {
-    "mtime": 1795130524.78925,
-    "seen": 1796488703.060975,
+    "mtime": 1796495082.5624146,
+    "seen": 1796495095.828879,
     "ast_hash": "30f8660e2b9e506122f7e304a74a3ea1",
     "semantic_hash": ""
   },
   "src/companion/static/link-walkthrough.js": {
-    "mtime": 1795130524.7893713,
-    "seen": 1796488703.060976,
+    "mtime": 1796495082.5626948,
+    "seen": 1796495095.8288798,
     "ast_hash": "b26de8c1d533ae61e98807262f35df5d",
     "semantic_hash": ""
   },
   "src/companion/static/signin.js": {
-    "mtime": 1795023025.4458163,
-    "seen": 1796488703.060977,
+    "mtime": 1796495082.5633848,
+    "seen": 1796495095.828893,
     "ast_hash": "7a4a0d4a6875d440f6509d14edd4b398",
     "semantic_hash": ""
   },
   "src/companion/web.py": {
-    "mtime": 1796494668.3076897,
-    "seen": 1796494743.0160892,
+    "mtime": 1796495082.5643687,
+    "seen": 1796495095.8289049,
     "ast_hash": "d78c864c2fa8597c9e439ca88fbf8b96",
     "semantic_hash": ""
   },
   "tests/test_guide.py": {
-    "mtime": 1795107329.0104785,
-    "seen": 1796488703.060983,
+    "mtime": 1796495082.5651448,
+    "seen": 1796495095.82897,
     "ast_hash": "d652759b6c5bcd7f51958e764c9e0f37",
     "semantic_hash": ""
   },
   "tests/test_journey.py": {
-    "mtime": 1795130524.7899127,
-    "seen": 1796488703.0609841,
+    "mtime": 1796495082.5652864,
+    "seen": 1796495095.828979,
     "ast_hash": "bb572cfe95ad42a76967f8aa3fa373fc",
     "semantic_hash": ""
   },
   "tests/test_keychain_folders.py": {
-    "mtime": 1794952747.1886775,
-    "seen": 1796488703.0609841,
+    "mtime": 1796495082.5654426,
+    "seen": 1796495095.828979,
     "ast_hash": "4ff278603d907598fe3a3842e1edb109",
     "semantic_hash": ""
   },
   "tests/test_mail.py": {
-    "mtime": 1794952344.113485,
-    "seen": 1796488703.060986,
+    "mtime": 1796495082.5658078,
+    "seen": 1796495095.828989,
     "ast_hash": "c0f9d0add9b1295dee69da85e631d545",
     "semantic_hash": ""
   },
   "tests/test_web.py": {
-    "mtime": 1795023025.4471447,
-    "seen": 1796488703.060991,
+    "mtime": 1796495082.5663283,
+    "seen": 1796495095.8290439,
     "ast_hash": "b28e66d2e24b6ecf3c9bed5019f52f17",
     "semantic_hash": ""
   },
   "docs/plain-language-backlog.md": {
-    "mtime": 1795111446.4789839,
-    "seen": 1796488703.06101,
+    "mtime": 1796495082.5460968,
+    "seen": 1796495095.829077,
     "ast_hash": "233211742faf6277f9851f9c06a39b08",
     "semantic_hash": ""
   },
   "src/companion/static/signin.html": {
-    "mtime": 1795023025.44575,
-    "seen": 1796488703.061017,
+    "mtime": 1796495082.5632703,
+    "seen": 1796495095.829185,
     "ast_hash": "abae759fdb73acf276bf07708a777807",
-    "semantic_hash": ""
-  },
-  "career-companion/.claude/settings.json": {
-    "mtime": 1794941191.0177505,
-    "seen": 1796488703.060898,
-    "ast_hash": "3c4a7badb00e7f8231725b59a8098fa2",
-    "semantic_hash": ""
-  },
-  "career-companion/.mcp.json": {
-    "mtime": 1794941191.0189686,
-    "seen": 1796488703.060898,
-    "ast_hash": "039e4f467d1f11eb1bb2c473b063b730",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/.claude/settings.json": {
-    "mtime": 1796413126.690651,
-    "seen": 1796488703.060899,
-    "ast_hash": "3c4a7badb00e7f8231725b59a8098fa2",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/.mcp.json": {
-    "mtime": 1796413126.691827,
-    "seen": 1796488703.0609002,
-    "ast_hash": "039e4f467d1f11eb1bb2c473b063b730",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/pyproject.toml": {
-    "mtime": 1796413126.6961663,
-    "seen": 1796488703.0609002,
-    "ast_hash": "4921519f54f04773507413bd940206a8",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/scripts/check_avatar_browser.py": {
-    "mtime": 1796413126.696331,
-    "seen": 1796488703.0609012,
-    "ast_hash": "6ca50ca1ea5c25e503365d5b327362e3",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/scripts/check_connection_browser.py": {
-    "mtime": 1796413126.6964166,
-    "seen": 1796488703.0609012,
-    "ast_hash": "deb1b888b56e25bdc9c3082593785980",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/scripts/check_first_clicks_browser.py": {
-    "mtime": 1796413126.6964872,
-    "seen": 1796488703.0609012,
-    "ast_hash": "f14168d8a6011949e4dbf2adf16f8661",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/scripts/check_network_browser.py": {
-    "mtime": 1796413126.6965647,
-    "seen": 1796488703.0609019,
-    "ast_hash": "aa3ef828d4217a3e851dbd19ec9bc071",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/scripts/check_people_browser.py": {
-    "mtime": 1796413126.6966262,
-    "seen": 1796488703.0609019,
-    "ast_hash": "bc323d6d49f8af7b2a40b8a32a17915b",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/scripts/check_qol_browser.py": {
-    "mtime": 1796413126.6967316,
-    "seen": 1796488703.0609028,
-    "ast_hash": "2030dbf39bd973a967e6bacd38d294b5",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/scripts/check_studio_browser.py": {
-    "mtime": 1796413126.6968155,
-    "seen": 1796488703.0609028,
-    "ast_hash": "318d23cfbc2fdce879b06b9820a26e8b",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/__init__.py": {
-    "mtime": 1796413126.696917,
-    "seen": 1796488703.0609028,
-    "ast_hash": "6a51b20accf1fa031dcd1fdea93776eb",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/ai.py": {
-    "mtime": 1796413126.6970048,
-    "seen": 1796488703.060904,
-    "ast_hash": "0f08b9dc9cc74097825892cd13785b76",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/app.py": {
-    "mtime": 1796413126.697161,
-    "seen": 1796488703.060904,
-    "ast_hash": "7f34d9b42b6f2cc525fa73d709516cd2",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/budget.py": {
-    "mtime": 1796413126.6972458,
-    "seen": 1796488703.060905,
-    "ast_hash": "49eb98366688d68c171d1ed5d8b10209",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/cli.py": {
-    "mtime": 1796413126.6973155,
-    "seen": 1796488703.060905,
-    "ast_hash": "e386ad586c234b252e0e74cd185b65d1",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/coaching.py": {
-    "mtime": 1796413126.6973822,
-    "seen": 1796488703.060906,
-    "ast_hash": "10bab76f66e3321d346a6c8fe922321b",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/config.py": {
-    "mtime": 1796413126.6974454,
-    "seen": 1796488703.060906,
-    "ast_hash": "24ab96e7fb6566f7f1442b72abb64978",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/context.py": {
-    "mtime": 1796413126.6975298,
-    "seen": 1796488703.060906,
-    "ast_hash": "c7adc12080f1fdba6d9f0bc1b77f4255",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/db.py": {
-    "mtime": 1796413126.6976063,
-    "seen": 1796488703.0609071,
-    "ast_hash": "02bd93f92a31549ec35f89fddef0f4ed",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/keys.py": {
-    "mtime": 1796413126.6976566,
-    "seen": 1796488703.0609071,
-    "ast_hash": "f18f3fa6be224691b4a5511a3c2c22b6",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/network_imports.py": {
-    "mtime": 1796413126.697931,
-    "seen": 1796488703.060908,
-    "ast_hash": "5f6e59349b490972f9ea963975478c05",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/people.py": {
-    "mtime": 1796413126.698014,
-    "seen": 1796488703.060908,
-    "ast_hash": "f8a80f09f1292934ac55a1b02f8be70f",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/ranking.py": {
-    "mtime": 1796413126.698075,
-    "seen": 1796488703.060909,
-    "ast_hash": "2e54238b7008c76018037dacc039e9b6",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/security.py": {
-    "mtime": 1796413126.6981533,
-    "seen": 1796488703.060909,
-    "ast_hash": "44dbddb03d77bbd3a7f56199e56a4d5b",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/services.py": {
-    "mtime": 1796413126.698232,
-    "seen": 1796488703.060909,
-    "ast_hash": "a5f79bb0e1330522b5461322231e3029",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/app.js": {
-    "mtime": 1796413126.6986024,
-    "seen": 1796488703.06091,
-    "ast_hash": "52cff3f82992653bf08d684971a9e02d",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/connection-workflows.js": {
-    "mtime": 1796413126.6987042,
-    "seen": 1796488703.06091,
-    "ast_hash": "5413ac6045323678ed2f90d28d850714",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/link-guide.js": {
-    "mtime": 1796413126.6992967,
-    "seen": 1796488703.0609112,
-    "ast_hash": "dc8433a9e1ad78c761381b5869cdf363",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/login.js": {
-    "mtime": 1796413126.6994567,
-    "seen": 1796488703.0609112,
-    "ast_hash": "fdbfb8facb25682f97c48009a5acac90",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/network-sources.js": {
-    "mtime": 1796413126.6996686,
-    "seen": 1796488703.0609112,
-    "ast_hash": "c1ad2c353784a4d4fca66504871bcaad",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/store.py": {
-    "mtime": 1796413126.7003598,
-    "seen": 1796488703.0609121,
-    "ast_hash": "b75ae131286957a6d7670b0dd53bb10d",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/validate.py": {
-    "mtime": 1796413126.700573,
-    "seen": 1796488703.0609121,
-    "ast_hash": "335a9530426f5304f78942606ccd1eb7",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/__init__.py": {
-    "mtime": 1796413126.7006288,
-    "seen": 1796488703.0609128,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/conftest.py": {
-    "mtime": 1796413126.700692,
-    "seen": 1796488703.0609128,
-    "ast_hash": "f1518a8896aebb1cfe9edd735299d581",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_ai_gateway.py": {
-    "mtime": 1796413126.7007692,
-    "seen": 1796488703.0609138,
-    "ast_hash": "dc007c13909ee53407ab76d97b6e0472",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_budget.py": {
-    "mtime": 1796413126.7008433,
-    "seen": 1796488703.0609138,
-    "ast_hash": "3cd8a6cf872b5dbe42177cfffc37e034",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_connection_coaching.py": {
-    "mtime": 1796413126.700908,
-    "seen": 1796488703.0609138,
-    "ast_hash": "99daf62fd6146e9b7deeead832bde6c4",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_conversation_scope.py": {
-    "mtime": 1796413126.7009513,
-    "seen": 1796488703.060915,
-    "ast_hash": "efc969a2bdd31ea54b5a3222f845136c",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_draft_history.py": {
-    "mtime": 1796413126.7009976,
-    "seen": 1796488703.060915,
-    "ast_hash": "772d500b7b71ad9676364283a732d4da",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_identity.py": {
-    "mtime": 1796413126.7010467,
-    "seen": 1796488703.060916,
-    "ast_hash": "d287f582a77ada39390d7a01247d3d81",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_live_readiness.py": {
-    "mtime": 1796413126.7010937,
-    "seen": 1796488703.060916,
-    "ast_hash": "d0dab5b7ed0a621b3eebc1008e9f297f",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_network_imports.py": {
-    "mtime": 1796413126.701356,
-    "seen": 1796488703.060916,
-    "ast_hash": "c25dae5ea8af4d0aca135ab4d05cfcc3",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_passage_suggestions.py": {
-    "mtime": 1796413126.7014112,
-    "seen": 1796488703.060917,
-    "ast_hash": "dca2236317762132bc8cea655d3f7f27",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_people.py": {
-    "mtime": 1796413126.7015853,
-    "seen": 1796488703.060917,
-    "ast_hash": "b6ff92cbfc6442c38bcbd4d9b64c8cd0",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_privacy_and_injection.py": {
-    "mtime": 1796413126.7016628,
-    "seen": 1796488703.060918,
-    "ast_hash": "f987411c0c377a601f12596dafa867b6",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_record_context.py": {
-    "mtime": 1796413126.7017152,
-    "seen": 1796488703.060918,
-    "ast_hash": "16b1dcb9666d45f95d2e6e4975a99903",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_security.py": {
-    "mtime": 1796413126.7017906,
-    "seen": 1796488703.060919,
-    "ast_hash": "51691b98911b583555e46539b6c5a246",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_validate_and_ranking.py": {
-    "mtime": 1796413126.70187,
-    "seen": 1796488703.060919,
-    "ast_hash": "f8a5bb5f35e0fef419d1aaa915b60fd8",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/tests/test_workflows.py": {
-    "mtime": 1796413126.7019455,
-    "seen": 1796488703.060919,
-    "ast_hash": "f1944811b0341238259293155d88768c",
-    "semantic_hash": ""
-  },
-  "career-companion/pyproject.toml": {
-    "mtime": 1795130643.1586058,
-    "seen": 1796488703.06092,
-    "ast_hash": "506930280be8031b306b78a9d980ba04",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_avatar_browser.py": {
-    "mtime": 1795130643.1589146,
-    "seen": 1796488703.06092,
-    "ast_hash": "712ec06c652b736788380253034325c1",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_calendar_browser.py": {
-    "mtime": 1795130643.1590102,
-    "seen": 1796488703.0609212,
-    "ast_hash": "b82dec8f7b9aec82c140fc49692e2c37",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_companion_browser.py": {
-    "mtime": 1795130643.1590753,
-    "seen": 1796488703.0609212,
-    "ast_hash": "e75551bd6bc4b9b3d46b1fe1209e807d",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_connection_browser.py": {
-    "mtime": 1795130643.1591744,
-    "seen": 1796488703.0609221,
-    "ast_hash": "2dc51c63c4b8f5d409843ce21d0453f8",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_first_clicks_browser.py": {
-    "mtime": 1795130643.1595037,
-    "seen": 1796488703.0609221,
-    "ast_hash": "9cdcb2dbe678b16214b0848311829e38",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_guide_browser.py": {
-    "mtime": 1795130643.1595862,
-    "seen": 1796488703.0609221,
-    "ast_hash": "df59f3e1b007786a975fc33749b2a08f",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_launcher_end_to_end.py": {
-    "mtime": 1795130643.159634,
-    "seen": 1796488703.0609229,
-    "ast_hash": "bb7bed3ee9482bb8571d511dba4507bd",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_mail_browser.py": {
-    "mtime": 1795130643.1596792,
-    "seen": 1796488703.0609229,
-    "ast_hash": "279918abe50b477145c6d6383a950dda",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_network_browser.py": {
-    "mtime": 1794941195.684294,
-    "seen": 1796488703.0609238,
-    "ast_hash": "29bb0a4f0dd187ff50dd3a01a6b50e40",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_nudges_browser.py": {
-    "mtime": 1795130643.1597457,
-    "seen": 1796488703.0609238,
-    "ast_hash": "482f941b8364e59216e943744da593d1",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_people_browser.py": {
-    "mtime": 1795130643.1598449,
-    "seen": 1796488703.060925,
-    "ast_hash": "89c91fa2f9e5c03b22209a5418c54456",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_qol_browser.py": {
-    "mtime": 1795130643.160045,
-    "seen": 1796488703.060925,
-    "ast_hash": "58bc3388ce7a148c28adc07cbfa5bd83",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_studio_browser.py": {
-    "mtime": 1795130643.1601443,
-    "seen": 1796488703.060926,
-    "ast_hash": "d4db3e983ee21f54b0ce092ebd55dc05",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_user_mode_browser.py": {
-    "mtime": 1795130643.1602552,
-    "seen": 1796488703.060927,
-    "ast_hash": "4426c315b6c8c568dd75408af9d6e273",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_walkthrough_browser.py": {
-    "mtime": 1795130643.1603153,
-    "seen": 1796488703.060927,
-    "ast_hash": "dcc04cb6ad19da51519e7ce2c145d9d3",
-    "semantic_hash": ""
-  },
-  "career-companion/scripts/check_web_browser.py": {
-    "mtime": 1795130643.1604052,
-    "seen": 1796488703.060928,
-    "ast_hash": "2bf113e7c629468219abdd5b01cb856b",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/__init__.py": {
-    "mtime": 1794941191.023973,
-    "seen": 1796488703.060928,
-    "ast_hash": "6a51b20accf1fa031dcd1fdea93776eb",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/ai.py": {
-    "mtime": 1794941191.0240893,
-    "seen": 1796488703.060928,
-    "ast_hash": "0f08b9dc9cc74097825892cd13785b76",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/app.py": {
-    "mtime": 1795130643.1605353,
-    "seen": 1796488703.060929,
-    "ast_hash": "caaa9c6b8944e1a84f3cedf84eafce82",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/budget.py": {
-    "mtime": 1794941191.0243392,
-    "seen": 1796488703.060929,
-    "ast_hash": "49eb98366688d68c171d1ed5d8b10209",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/cli.py": {
-    "mtime": 1795130643.1606395,
-    "seen": 1796488703.06093,
-    "ast_hash": "3c84ecb44f44f6263eb6631fdf7b6240",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/coaching.py": {
-    "mtime": 1794941191.024486,
-    "seen": 1796488703.06093,
-    "ast_hash": "10bab76f66e3321d346a6c8fe922321b",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/config.py": {
-    "mtime": 1795130643.160844,
-    "seen": 1796488703.06093,
-    "ast_hash": "42ff06c9f28ef63afb0f3325fe07fe34",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/connectors.py": {
-    "mtime": 1795130643.1610532,
-    "seen": 1796488703.060931,
-    "ast_hash": "022ca6bd079f7a392350a41f090da988",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/context.py": {
-    "mtime": 1794941191.0246468,
-    "seen": 1796488703.060931,
-    "ast_hash": "c7adc12080f1fdba6d9f0bc1b77f4255",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/db.py": {
-    "mtime": 1795130643.1611545,
-    "seen": 1796488703.0609322,
-    "ast_hash": "47c6f4582a278504b9252d147b8fa1f7",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/encounters.py": {
-    "mtime": 1795130643.1613512,
-    "seen": 1796488703.0609322,
-    "ast_hash": "fc15fa025b6d25854a5b950b8e6371bb",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/guide.py": {
-    "mtime": 1795130643.1614027,
-    "seen": 1796488703.060933,
-    "ast_hash": "87e926a0aa1fbccd239375dc4387d936",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/keys.py": {
-    "mtime": 1795130643.1615098,
-    "seen": 1796488703.060933,
-    "ast_hash": "586c6d1d1efbf0b9f80dbb5edfa71a94",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/launcher.py": {
-    "mtime": 1795130643.1615925,
-    "seen": 1796488703.060933,
-    "ast_hash": "339131a1de5691f1ba6023e5c15bdf33",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/mailbook.py": {
-    "mtime": 1795130643.1616623,
-    "seen": 1796488703.0609338,
-    "ast_hash": "5fe6985a2c79776fee795d9f0190a5ce",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/network_imports.py": {
-    "mtime": 1794941191.0249498,
-    "seen": 1796488703.0609338,
-    "ast_hash": "5f6e59349b490972f9ea963975478c05",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/nudge_agent.py": {
-    "mtime": 1795130643.161715,
-    "seen": 1796488703.060935,
-    "ast_hash": "e07b6ee6bbd46086d609c6cbaa2a1983",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/nudges.py": {
-    "mtime": 1795130643.161786,
-    "seen": 1796488703.060935,
-    "ast_hash": "ac6dec49e9462b85922a88c7a96e7fc2",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/people.py": {
-    "mtime": 1794941191.0250263,
-    "seen": 1796488703.060936,
-    "ast_hash": "f8a80f09f1292934ac55a1b02f8be70f",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/ranking.py": {
-    "mtime": 1794941191.025087,
-    "seen": 1796488703.060936,
-    "ast_hash": "2e54238b7008c76018037dacc039e9b6",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/security.py": {
-    "mtime": 1795130643.162005,
-    "seen": 1796488703.060936,
-    "ast_hash": "1212a09f0c3ab28e3071195faca83e1b",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/services.py": {
-    "mtime": 1795130643.1621273,
-    "seen": 1796488703.060937,
-    "ast_hash": "9bc91c8185fb019ee54a218d9acad062",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/app.js": {
-    "mtime": 1795130643.162458,
-    "seen": 1796488703.060937,
-    "ast_hash": "7df0cf48638eec1f86f6253b39c84a1e",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/connection-guide.js": {
-    "mtime": 1795130643.162799,
-    "seen": 1796488703.060938,
-    "ast_hash": "ac8e5c4e24be541e9f1424b1e318cbe2",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/connection-workflows.js": {
-    "mtime": 1795130643.1630325,
-    "seen": 1796488703.060938,
-    "ast_hash": "1bb8a74ec0513dbaae3b8e9f87397f80",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/link-guide.js": {
-    "mtime": 1795130643.16322,
-    "seen": 1796488703.060938,
-    "ast_hash": "b1f248a09623e5c02927833268669a8c",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/link-start.js": {
-    "mtime": 1795130643.1632884,
-    "seen": 1796488703.060939,
-    "ast_hash": "30f8660e2b9e506122f7e304a74a3ea1",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/link-walkthrough.js": {
-    "mtime": 1795130643.163386,
-    "seen": 1796488703.060939,
-    "ast_hash": "b26de8c1d533ae61e98807262f35df5d",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/login.js": {
-    "mtime": 1794941191.0263371,
-    "seen": 1796488703.06094,
-    "ast_hash": "fdbfb8facb25682f97c48009a5acac90",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/network-sources.js": {
-    "mtime": 1795130643.163657,
-    "seen": 1796488703.06094,
-    "ast_hash": "120c1425e6f861c9e540d27793a88776",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/signin.js": {
-    "mtime": 1795130643.1637547,
-    "seen": 1796488703.06094,
-    "ast_hash": "7a4a0d4a6875d440f6509d14edd4b398",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/store.py": {
-    "mtime": 1795130643.1641226,
-    "seen": 1796488703.060941,
-    "ast_hash": "196284eafcc36b59c85c8fb56576f4c7",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/validate.py": {
-    "mtime": 1794941191.027462,
-    "seen": 1796488703.060941,
-    "ast_hash": "335a9530426f5304f78942606ccd1eb7",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/web.py": {
-    "mtime": 1795130643.1641924,
-    "seen": 1796488703.0609422,
-    "ast_hash": "89eb739032819b028da7e54406f4032d",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/__init__.py": {
-    "mtime": 1794941191.0275156,
-    "seen": 1796488703.0609422,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/conftest.py": {
-    "mtime": 1794941191.027571,
-    "seen": 1796488703.0609431,
-    "ast_hash": "f1518a8896aebb1cfe9edd735299d581",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_ai_gateway.py": {
-    "mtime": 1794941191.0276358,
-    "seen": 1796488703.0609431,
-    "ast_hash": "dc007c13909ee53407ab76d97b6e0472",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_budget.py": {
-    "mtime": 1794941191.02771,
-    "seen": 1796488703.0609431,
-    "ast_hash": "3cd8a6cf872b5dbe42177cfffc37e034",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_calendar_connect.py": {
-    "mtime": 1794941195.686093,
-    "seen": 1796488703.0609438,
-    "ast_hash": "2564a46fcdee1aae7bcb836f9910a7e3",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_checkins.py": {
-    "mtime": 1795130643.1642804,
-    "seen": 1796488703.0609438,
-    "ast_hash": "9a0152b1260231ad8344a8e3953cb592",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_connection_coaching.py": {
-    "mtime": 1794941191.027813,
-    "seen": 1796488703.0609448,
-    "ast_hash": "99daf62fd6146e9b7deeead832bde6c4",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_conversation_scope.py": {
-    "mtime": 1794941191.0278678,
-    "seen": 1796488703.0609448,
-    "ast_hash": "efc969a2bdd31ea54b5a3222f845136c",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_draft_history.py": {
-    "mtime": 1794941191.0279202,
-    "seen": 1796488703.060946,
-    "ast_hash": "772d500b7b71ad9676364283a732d4da",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_guide.py": {
-    "mtime": 1795130643.1643517,
-    "seen": 1796488703.060946,
-    "ast_hash": "d652759b6c5bcd7f51958e764c9e0f37",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_identity.py": {
-    "mtime": 1794941191.0279763,
-    "seen": 1796488703.060946,
-    "ast_hash": "d287f582a77ada39390d7a01247d3d81",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_journey.py": {
-    "mtime": 1795130643.1644216,
-    "seen": 1796488703.060947,
-    "ast_hash": "bb572cfe95ad42a76967f8aa3fa373fc",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_keychain_folders.py": {
-    "mtime": 1795130643.1644623,
-    "seen": 1796488703.060947,
-    "ast_hash": "4ff278603d907598fe3a3842e1edb109",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_launcher.py": {
-    "mtime": 1795130643.1645384,
-    "seen": 1796488703.060948,
-    "ast_hash": "20661c992793306a3ab184c1a18d2761",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_live_readiness.py": {
-    "mtime": 1794941191.0280313,
-    "seen": 1796488703.060948,
-    "ast_hash": "d0dab5b7ed0a621b3eebc1008e9f297f",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_mail.py": {
-    "mtime": 1795130643.1646116,
-    "seen": 1796488703.060949,
-    "ast_hash": "c0f9d0add9b1295dee69da85e631d545",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_network_imports.py": {
-    "mtime": 1794941191.0281336,
-    "seen": 1796488703.060949,
-    "ast_hash": "c25dae5ea8af4d0aca135ab4d05cfcc3",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_nudges.py": {
-    "mtime": 1795130643.1647718,
-    "seen": 1796488703.060949,
-    "ast_hash": "b29ac01370e453146404dfca090bb959",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_passage_suggestions.py": {
-    "mtime": 1794941191.0281904,
-    "seen": 1796488703.06095,
-    "ast_hash": "dca2236317762132bc8cea655d3f7f27",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_people.py": {
-    "mtime": 1795130643.1650782,
-    "seen": 1796488703.06095,
-    "ast_hash": "cdc3c8757f4e724e617e303b8af13c91",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_privacy_and_injection.py": {
-    "mtime": 1794941191.028386,
-    "seen": 1796488703.060951,
-    "ast_hash": "f987411c0c377a601f12596dafa867b6",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_record_context.py": {
-    "mtime": 1794941191.0284317,
-    "seen": 1796488703.060951,
-    "ast_hash": "16b1dcb9666d45f95d2e6e4975a99903",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_security.py": {
-    "mtime": 1795130643.165174,
-    "seen": 1796488703.060951,
-    "ast_hash": "67b47fe95c5ae858280787e6e3747a17",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_ui_mode.py": {
-    "mtime": 1794941195.6862903,
-    "seen": 1796488703.060952,
-    "ast_hash": "d02e467c0c80384ec89819af28cc2cc9",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_validate_and_ranking.py": {
-    "mtime": 1794941191.0285497,
-    "seen": 1796488703.060952,
-    "ast_hash": "f8a5bb5f35e0fef419d1aaa915b60fd8",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_web.py": {
-    "mtime": 1795130643.1652393,
-    "seen": 1796488703.0609531,
-    "ast_hash": "b28e66d2e24b6ecf3c9bed5019f52f17",
-    "semantic_hash": ""
-  },
-  "career-companion/tests/test_workflows.py": {
-    "mtime": 1794941191.0286427,
-    "seen": 1796488703.0609531,
-    "ast_hash": "f1944811b0341238259293155d88768c",
-    "semantic_hash": ""
-  },
-  "career-companion/.claude/CLAUDE.md": {
-    "mtime": 1794941191.0176919,
-    "seen": 1796488703.060995,
-    "ast_hash": "9b31786b637be3c13978bec4c2330752",
-    "semantic_hash": ""
-  },
-  "career-companion/.claude/skills/web-design-guidelines/SKILL.md": {
-    "mtime": 1794941191.0188198,
-    "seen": 1796488703.060996,
-    "ast_hash": "98087aedd18375666dbb093c859b2949",
-    "semantic_hash": ""
-  },
-  "career-companion/CLAUDE.md": {
-    "mtime": 1794941191.019022,
-    "seen": 1796488703.060996,
-    "ast_hash": "67d88e9d0760c3ba54c75dfd9551c1c5",
-    "semantic_hash": ""
-  },
-  "career-companion/DECISIONS.md": {
-    "mtime": 1795130643.1516643,
-    "seen": 1796488703.060997,
-    "ast_hash": "78f1c610e49c9c598c91f066e68bc5fa",
-    "semantic_hash": ""
-  },
-  "career-companion/HANDOFF.md": {
-    "mtime": 1795130643.1517518,
-    "seen": 1796488703.060997,
-    "ast_hash": "a367715f73481f927e8bab136679cc7f",
-    "semantic_hash": ""
-  },
-  "career-companion/PROGRESS.md": {
-    "mtime": 1795130643.1520307,
-    "seen": 1796488703.060997,
-    "ast_hash": "82311959ef866bf8dedb521fb4f48ec9",
-    "semantic_hash": ""
-  },
-  "career-companion/README.md": {
-    "mtime": 1795130643.1521766,
-    "seen": 1796488703.060998,
-    "ast_hash": "7ebd3e3e2695d608ef20b84c7361defb",
-    "semantic_hash": ""
-  },
-  "career-companion/VALIDATION.md": {
-    "mtime": 1795130643.15255,
-    "seen": 1796488703.060998,
-    "ast_hash": "6c499586ac6799e59381928295a7e000",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/.claude/CLAUDE.md": {
-    "mtime": 1796413126.6905906,
-    "seen": 1796488703.060999,
-    "ast_hash": "9b31786b637be3c13978bec4c2330752",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/.claude/skills/web-design-guidelines/SKILL.md": {
-    "mtime": 1796413126.6916826,
-    "seen": 1796488703.060999,
-    "ast_hash": "98087aedd18375666dbb093c859b2949",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/CLAUDE.md": {
-    "mtime": 1796413126.69188,
-    "seen": 1796488703.0609999,
-    "ast_hash": "67d88e9d0760c3ba54c75dfd9551c1c5",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/DECISIONS.md": {
-    "mtime": 1796413126.692044,
-    "seen": 1796488703.0609999,
-    "ast_hash": "5b9df1d375fce9b1e9bef5f16224fb17",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/HANDOFF.md": {
-    "mtime": 1796413126.692123,
-    "seen": 1796488703.0609999,
-    "ast_hash": "e712b15bb9651ce0c3a883203c16449e",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/PROGRESS.md": {
-    "mtime": 1796413126.692217,
-    "seen": 1796488703.061001,
-    "ast_hash": "095ff97c721a853acf8e80080883b1a7",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/README.md": {
-    "mtime": 1796413126.6923296,
-    "seen": 1796488703.061001,
-    "ast_hash": "fdc4897709229d1eeb67159c3e37bfd9",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/VALIDATION.md": {
-    "mtime": 1796413126.692428,
-    "seen": 1796488703.061002,
-    "ast_hash": "189ae5915fded95fb387843faac225cb",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/GUIDANCE-LICENSE.md": {
-    "mtime": 1796413126.6983128,
-    "seen": 1796488703.061002,
-    "ast_hash": "d54a6c368e0bf2b08265b1227ec523b0",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/fonts/LICENSE-Inter.txt": {
-    "mtime": 1796413126.6988094,
-    "seen": 1796488703.061003,
-    "ast_hash": "2eeb2b3ada55f38ae966db32bcb1f92a",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/fonts/LICENSE-SpaceGrotesk.txt": {
-    "mtime": 1796413126.6988873,
-    "seen": 1796488703.061003,
-    "ast_hash": "0d937ad2dc8126707a2f2308ee93343b",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/index.html": {
-    "mtime": 1796413126.6992013,
-    "seen": 1796488703.061003,
-    "ast_hash": "8d2595f07da613b593367a18b1434528",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/login.html": {
-    "mtime": 1796413126.699405,
-    "seen": 1796488703.061004,
-    "ast_hash": "67fd98e960ae5fd2d6acf1ae36e36ea6",
-    "semantic_hash": ""
-  },
-  "career-companion/docs/plain-language-backlog.md": {
-    "mtime": 1795130643.1526403,
-    "seen": 1796488703.061004,
-    "ast_hash": "233211742faf6277f9851f9c06a39b08",
-    "semantic_hash": ""
-  },
-  "career-companion/gemini-skill/SETUP.md": {
-    "mtime": 1794941195.6798723,
-    "seen": 1796488703.061005,
-    "ast_hash": "f7ee27d7a24824aa6d2a51cb3620bdb7",
-    "semantic_hash": ""
-  },
-  "career-companion/gemini-skill/gem-instructions.md": {
-    "mtime": 1794941195.679937,
-    "seen": 1796488703.061005,
-    "ast_hash": "a36a49d1f708ae210a0df808c0b846bf",
-    "semantic_hash": ""
-  },
-  "career-companion/gemini-skill/link-coach/SKILL.md": {
-    "mtime": 1794941195.6800175,
-    "seen": 1796488703.061006,
-    "ast_hash": "bb593ba13e60fc5d037cebd2107c0288",
-    "semantic_hash": ""
-  },
-  "career-companion/gemini-skill/link-coach/references/coaching-playbook.md": {
-    "mtime": 1794941195.6800957,
-    "seen": 1796488703.061006,
-    "ast_hash": "ca8685413c6c832d8ea102d2eadb33f7",
-    "semantic_hash": ""
-  },
-  "career-companion/gemini-skill/link-coach/references/examples.md": {
-    "mtime": 1794941195.6801522,
-    "seen": 1796488703.061006,
-    "ast_hash": "676138bf1335f5ae5c661f6eed98a241",
-    "semantic_hash": ""
-  },
-  "career-companion/gemini-skill/link-coach/references/message-patterns.md": {
-    "mtime": 1794941195.680212,
-    "seen": 1796488703.061007,
-    "ast_hash": "edab609a1ae8ae1f81d490a4bce4af0c",
-    "semantic_hash": ""
-  },
-  "career-companion/gemini-skill/link-coach/references/plain-language.md": {
-    "mtime": 1794941195.6802676,
-    "seen": 1796488703.061007,
-    "ast_hash": "f2dd8a62a449c6846b24eb4cacc34795",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/GUIDANCE-LICENSE.md": {
-    "mtime": 1794941191.0253303,
-    "seen": 1796488703.061008,
-    "ast_hash": "d54a6c368e0bf2b08265b1227ec523b0",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/fonts/LICENSE-Inter.txt": {
-    "mtime": 1794941191.025764,
-    "seen": 1796488703.061008,
-    "ast_hash": "2eeb2b3ada55f38ae966db32bcb1f92a",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/fonts/LICENSE-SpaceGrotesk.txt": {
-    "mtime": 1794941191.0258386,
-    "seen": 1796488703.061009,
-    "ast_hash": "0d937ad2dc8126707a2f2308ee93343b",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/index.html": {
-    "mtime": 1795130643.1631176,
-    "seen": 1796488703.061009,
-    "ast_hash": "ef16b03a4b78b742dc3e42691956ed23",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/login.html": {
-    "mtime": 1795130643.1634662,
-    "seen": 1796488703.06101,
-    "ast_hash": "73c8a0e5cce0da0005b3a6d2eb1f6638",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/signin.html": {
-    "mtime": 1795130643.163716,
-    "seen": 1796488703.06101,
-    "ast_hash": "abae759fdb73acf276bf07708a777807",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/guidance-sprite.svg": {
-    "mtime": 1796413126.6991482,
-    "seen": 1796488703.061017,
-    "ast_hash": "312cd941e542daea0311adc12b71b0c6",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/link-mark.svg": {
-    "mtime": 1796413126.699349,
-    "seen": 1796488703.0610182,
-    "ast_hash": "64db7a5b0640824b5a823f727851dce0",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/network-meetings.svg": {
-    "mtime": 1796413126.699504,
-    "seen": 1796488703.0610182,
-    "ast_hash": "79c6132e5047b3831cb003387b74f081",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/network-moments.svg": {
-    "mtime": 1796413126.6995466,
-    "seen": 1796488703.061019,
-    "ast_hash": "3350fb661e7a2f672c0592a27d0d4dd3",
-    "semantic_hash": ""
-  },
-  "career-companion/career-companion/src/companion/static/network-people.svg": {
-    "mtime": 1796413126.6995873,
-    "seen": 1796488703.061019,
-    "ast_hash": "f435b6a3565b90387daee2dee4141303",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/guidance-sprite.svg": {
-    "mtime": 1794941191.0260777,
-    "seen": 1796488703.061019,
-    "ast_hash": "312cd941e542daea0311adc12b71b0c6",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/link-mark.svg": {
-    "mtime": 1794941191.0262396,
-    "seen": 1796488703.06102,
-    "ast_hash": "64db7a5b0640824b5a823f727851dce0",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/network-meetings.svg": {
-    "mtime": 1794941191.0263865,
-    "seen": 1796488703.06102,
-    "ast_hash": "79c6132e5047b3831cb003387b74f081",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/network-moments.svg": {
-    "mtime": 1794941191.0264363,
-    "seen": 1796488703.0610209,
-    "ast_hash": "3350fb661e7a2f672c0592a27d0d4dd3",
-    "semantic_hash": ""
-  },
-  "career-companion/src/companion/static/network-people.svg": {
-    "mtime": 1794941191.026481,
-    "seen": 1796488703.0610209,
-    "ast_hash": "f435b6a3565b90387daee2dee4141303",
     "semantic_hash": ""
   },
   "tests/test_db_upgrade.py": {
-    "mtime": 1796494700.611065,
-    "seen": 1796494743.0161579,
-    "ast_hash": "63ea5ff32652309767e1d968b0ba8ec9",
+    "mtime": 1796495172.8969505,
+    "seen": 1796495234.477674,
+    "ast_hash": "fa19e62c1ed5f3e2d8826bb1a2762be5",
     "semantic_hash": ""
   },
   ".github/workflows/tests.yml": {
-    "mtime": 1796494751.9102917,
-    "seen": 1796494784.267095,
+    "mtime": 1796495082.5431652,
+    "seen": 1796495095.82872,
     "ast_hash": "4209a2a8fb271354e211192845739d61",
     "semantic_hash": ""
   },
   "TESTING.md": {
-    "mtime": 1796494751.9113042,
-    "seen": 1796494784.269309,
+    "mtime": 1796495082.5455825,
+    "seen": 1796495095.829076,
     "ast_hash": "0979eecd366931bce92cf9496b2424ea",
+    "semantic_hash": ""
+  },
+  "tests/test_workflow.py": {
+    "mtime": 1796495190.2500148,
+    "seen": 1796495234.477827,
+    "ast_hash": "e3928160161e5cdb0137caab581b1d30",
+    "semantic_hash": ""
+  },
+  "docs/plans/2026-12-05-maintain-workflow.md": {
+    "mtime": 1796495131.400755,
+    "seen": 1796495234.477908,
+    "ast_hash": "bd1750fdf6c04ed8ba7e3bb9cc4a2335",
     "semantic_hash": ""
   }
 }

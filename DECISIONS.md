@@ -596,3 +596,18 @@ Next, recorded here so it isn't lost (Workflow: Guided / Maintain):
 - The Guided / Maintain switch also appears as a small toggle or link on Today, not only in Settings.
 - In Maintain, when a Due Today person is selected or discussed, the live assistant offers a short check-in message
   draft for that person, for the user to review and send themselves.
+
+## D58 — The Maintain workflow, step 1: a cadence per person and the Workflow setting (2026-12-05)
+Status: step 1 built and tested (`tests/test_db_upgrade.py`, `tests/test_workflow.py`). Steps 2 and 3 are planned in
+`docs/plans/2026-12-05-maintain-workflow.md`.
+
+- **Database version 9.** `items.follow_up_every_days` (null, or 14, 30 or 60 days, enforced by a `CHECK`) and
+  `items.cadence_set_at` (UTC time). Added in `Database._migrate()`, inside the D57 transaction. Existing people get
+  no cadence. The due date is never stored.
+- **Workflow: Guided or Maintain.** Stored in the `kv` table under `workflow`, so each database (each person on the
+  web) has its own and a switch needs no restart. A missing or unknown value reads as Guided. `GET /api/bootstrap`
+  carries it, and `PUT /api/settings/workflow` changes it and refuses anything else. It is separate from the
+  user/developer version (D42).
+- **Upgrade tests.** `tests/fixtures/schema_v8.sql` is the schema version 8 (main at `045127b`) creates. Version 6
+  and version 8 files both upgrade to 9, match a fresh database and keep their rows.
+- Not yet visible: no screen shows the cadence or the Workflow switch. That is step 2.

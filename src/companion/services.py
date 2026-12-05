@@ -93,6 +93,26 @@ def options_text(db: Database, settings: Settings, minutes: int) -> str:
     return "\n".join(f"- {o['action']['title']} ({o['action']['state']}): {' '.join(o['reasons'])}" for o in opts)
 
 
+# ---- workflow: Guided (the default) or Maintain ---------------------------------------
+# Kept in the database, not in Settings, so each person's copy (one database each on the web) has its own, and a
+# switch needs no restart. Separate from the user/developer version (Settings.ui_mode, D42).
+
+WORKFLOWS = ("guided", "maintain")
+
+
+def get_workflow(db: Database) -> str:
+    row = db.one("SELECT value FROM kv WHERE key='workflow'")
+    return row["value"] if row and row["value"] in WORKFLOWS else "guided"
+
+
+def set_workflow(db: Database, value: str) -> str:
+    if value not in WORKFLOWS:
+        raise store.RuleError(f"Workflow must be one of: {', '.join(WORKFLOWS)}.")
+    db.run("INSERT INTO kv(key,value) VALUES('workflow',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (value,))
+    db.log("workflow", value)
+    return value
+
+
 # ---- onboarding: scripted, works without AI -------------------------------------------
 
 def onboarding_state(db: Database) -> dict:

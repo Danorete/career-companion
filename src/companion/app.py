@@ -340,6 +340,10 @@ class DismissIn(In):
     scope: Literal["event", "person"] = "event"
 
 
+class WorkflowIn(In):
+    workflow: Literal["guided", "maintain"]
+
+
 class WipeIn(In):
     confirm: Literal["DELETE EVERYTHING"]
 
@@ -458,7 +462,8 @@ def create_app(settings: Settings, ai_client: AIClient | None = None, calendar=N
 
     @app.get("/api/bootstrap")
     def bootstrap(request: Request) -> dict:
-        return {"demo": bool(db.one("SELECT 1 FROM kv WHERE key='demo_mode' AND value='1'")), "ui_mode": settings.ui_mode, "calendar": calendar_status(),
+        return {"demo": bool(db.one("SELECT 1 FROM kv WHERE key='demo_mode' AND value='1'")), "ui_mode": settings.ui_mode,
+                "workflow": services.get_workflow(db), "calendar": calendar_status(),
                 "hosted": settings.hosted, "csrf": csrf_of(request), "ai": gateway.availability(),
                 "budget": budget.status(), "onboarding": services.onboarding_state(db),
                 "setup": services.setup_progress(db), "journey": services.journey(db),
@@ -636,6 +641,10 @@ def create_app(settings: Settings, ai_client: AIClient | None = None, calendar=N
     def journey_oriented() -> dict:
         services.mark_oriented(db)
         return services.journey(db)
+
+    @app.put("/api/settings/workflow")
+    def workflow_set(body: WorkflowIn) -> dict:
+        return {"workflow": services.set_workflow(db, body.workflow)}
 
     # One local unfinished recap; never used as coaching memory or drafting context.
     @app.get("/api/workspace/quicklog")

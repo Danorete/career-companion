@@ -4,7 +4,7 @@ from datetime import date
 import pytest
 
 from companion import people, store
-from companion.db import Database
+from companion.db import SCHEMA_VERSION, Database
 
 
 def person(client, name='Example Person'):
@@ -84,7 +84,7 @@ def test_validation_and_legacy_preservation(client,app):
     path=db.path
     reopened=Database(path)
     assert store.get(reopened,'items',p['id'])['title'] == p['name']
-    assert reopened.one('PRAGMA user_version')['user_version'] == 8
+    assert reopened.one('PRAGMA user_version')['user_version'] == SCHEMA_VERSION
     reopened.close()
 
 
