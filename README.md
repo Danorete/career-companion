@@ -159,8 +159,8 @@ format (`STARTER`).
 
 ## Turning on live AI
 
-Live mode has never made a real API call. Its request format is tested against a stand-in server only. Do
-this the first time:
+Live mode has made one real API call so far (a chat turn on 2026-12-05; see `VALIDATION.md`). Drafting,
+comparison and the other call types have only been tested against a stand-in server. Do this the first time:
 
 1. In the provider Console, create a workspace for this app and set a spend limit of $20 on it. This is the
    backstop behind the app's own $16 stop.
@@ -212,7 +212,9 @@ Keyboard: Tab reaches everything, a "Skip to main content" link comes first, Ent
 
 ## Test results
 
-`403 passed` on Linux, Python 3.13, 2026-11-19. Not yet run on macOS. Coverage by acceptance criterion:
+`408 passed` on Linux, Python 3.12, 2026-12-05. GitHub Actions runs the suite on every pull request and
+every push to `main`, on Linux and macOS (`.github/workflows/tests.yml`). How tests are written here is in
+`TESTING.md`. Coverage by acceptance criterion:
 
 | Criterion | Tests |
 |---|---|
@@ -247,10 +249,12 @@ pairs measured; no sideways scrolling at any size.
 ## Known limitations
 
 **Not verified**
-- No real API call has been made. How `messages.parse` behaves live with `thinking` and `effort` together,
-  and real token counts and costs, are unconfirmed.
-- Nothing has been run on macOS: Keychain prompts (they may repeat if the Python binary changes), Safari
-  (clipboard, cookies on `127.0.0.1`), and whether port 8765 is free are untested.
+- One live chat turn has succeeded (2026-12-05), so `messages.parse` with `thinking` and `effort` works for
+  that call. Drafting, comparison, Quick log, connection planning and extraction have not been run live, and
+  Link's cost has not yet been compared with the Console.
+- The app has run on macOS once, with the API key saved to and read from the Keychain. Safari (clipboard,
+  cookies on `127.0.0.1`) and repeated Keychain prompts after a Python upgrade are untested. The test suite
+  runs on macOS in CI.
 - Whether failed API requests are billed. The app assumes they might be and counts them at maximum.
 - Console usage-page lag, and prepaid-credit behaviour.
 

@@ -54,8 +54,8 @@
     "semantic_hash": ""
   },
   "src/companion/db.py": {
-    "mtime": 1796494665.6726308,
-    "seen": 1796494743.015861,
+    "mtime": 1796494766.25977,
+    "seen": 1796494784.268783,
     "ast_hash": "4a3c4d306443ed6369227574a75a09af",
     "semantic_hash": ""
   },
@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "tests/test_budget.py": {
-    "mtime": 1794419909.99294,
-    "seen": 1796488703.06098,
-    "ast_hash": "3cd8a6cf872b5dbe42177cfffc37e034",
+    "mtime": 1796494751.9118328,
+    "seen": 1796494784.269057,
+    "ast_hash": "069661759b803697f473a842b9dcb73b",
     "semantic_hash": ""
   },
   "tests/test_privacy_and_injection.py": {
@@ -162,15 +162,15 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1794419909.985343,
-    "seen": 1796488703.060992,
-    "ast_hash": "67d88e9d0760c3ba54c75dfd9551c1c5",
+    "mtime": 1796494751.9107223,
+    "seen": 1796494784.269291,
+    "ast_hash": "df61c4d5af39c180a3ec3f122c46c4f1",
     "semantic_hash": ""
   },
   "DECISIONS.md": {
-    "mtime": 1796494735.1397872,
-    "seen": 1796494743.016348,
-    "ast_hash": "aeb3a056859584d303762670858d1d04",
+    "mtime": 1796494751.9109728,
+    "seen": 1796494784.269291,
+    "ast_hash": "0762d36a9c704b624ff3a653e15ee703",
     "semantic_hash": ""
   },
   "PROGRESS.md": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796487093.0808675,
-    "seen": 1796488703.0609941,
-    "ast_hash": "7ee3955d8f631f5383e4d23e4f60e7a7",
+    "mtime": 1796494782.0932963,
+    "seen": 1796494784.2693079,
+    "ast_hash": "0396894feba263fc759c5bcfb811ecf0",
     "semantic_hash": ""
   },
   "src/companion/static/fonts/LICENSE-Inter.txt": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "VALIDATION.md": {
-    "mtime": 1795130524.7828984,
-    "seen": 1796488703.060995,
-    "ast_hash": "6c499586ac6799e59381928295a7e000",
+    "mtime": 1796494759.6024675,
+    "seen": 1796494784.269309,
+    "ast_hash": "fa40e8169fafb7e6d5276d3e5caeeec0",
     "semantic_hash": ""
   },
   "src/companion/static/GUIDANCE-LICENSE.md": {
@@ -1689,6 +1689,18 @@
     "mtime": 1796494700.611065,
     "seen": 1796494743.0161579,
     "ast_hash": "63ea5ff32652309767e1d968b0ba8ec9",
+    "semantic_hash": ""
+  },
+  ".github/workflows/tests.yml": {
+    "mtime": 1796494751.9102917,
+    "seen": 1796494784.267095,
+    "ast_hash": "4209a2a8fb271354e211192845739d61",
+    "semantic_hash": ""
+  },
+  "TESTING.md": {
+    "mtime": 1796494751.9113042,
+    "seen": 1796494784.269309,
+    "ast_hash": "0979eecd366931bce92cf9496b2424ea",
     "semantic_hash": ""
   }
 }

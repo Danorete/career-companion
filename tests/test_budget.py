@@ -1,3 +1,5 @@
+"""Spending controls (decision D7): prices, reservations, caps and the hard stop. Synthetic data only."""
+
 from datetime import date, timedelta
 
 import pytest

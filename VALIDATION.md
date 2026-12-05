@@ -67,3 +67,24 @@ real person then moves Today's tracker to 50% with a spoken "Stage done". It als
 sample-answer wording with no "[MOCK]" tag, the Menu and Settings entries, and no sideways scrolling. The web check
 now walks the tour too and finds no Mac-only wording in any step. All 15 browser checks pass with no JavaScript
 errors.
+
+## First live call (2026-12-05)
+
+Run by the maintainer on macOS, in a temporary data folder (`COMPANION_DATA_DIR`), with
+`COMPANION_AI_MODE=live`, a key saved with `companion set-key`, and a dedicated Console workspace with a $20
+spend limit.
+
+- `companion set-key` stored the key in the macOS Keychain and live mode read it back. This is the first run
+  of the app on macOS.
+- One chat message: "What should I focus on this week?" The reply was a real model reply (not labelled
+  mock). With an empty data folder it said it had no goals, recommendations or evidence to go on, suggested
+  one low-effort outreach step, and asked what the user is trying to move forward. It did not invent people,
+  goals or history. Pass.
+- Activity log: `ai_call type=companion_turn model=claude-sonnet-5-5 in=117 out=209 cost_usd=0.00561`.
+  Uncached input and output alone price at $0.00232; the remaining $0.00329 matches about 1,300 tokens of
+  prompt-cache writes at $2.50/MTok, which the log line does not show. This is an inference from the prices,
+  not a reading of the ledger.
+
+Still open: compare $0.00561 with the Console's usage page; run drafting, comparison, Quick log, connection
+planning and extraction live; Safari. The account also holds promotional credits; whether the workspace
+spend limit counts credit-funded usage is not known.

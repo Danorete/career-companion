@@ -20,6 +20,8 @@ Status: accepted 2026-11-10. Personal, single-user, local tool. Version one.
 
 Not verified: prepaid credits and auto-reload behaviour, Console usage-page lag, the exact live behaviour of `messages.parse` combined with `thinking` and `effort` (no API key was used; the live client has never made a real call), and every macOS-specific item in the limitations section of the README.
 
+Update 2026-12-05: one live chat turn (`companion_turn`, `claude-sonnet-5-5`) succeeded on macOS with the key read from Keychain. The other call types and billing reconciliation are still unverified; see `VALIDATION.md`.
+
 ## Decisions
 
 | # | Decision | Choice |
