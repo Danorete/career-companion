@@ -148,6 +148,10 @@ USER_TABLES = (
 )
 
 
+class NewerDatabaseError(RuntimeError):
+    """The database was written by a newer Link. Opening it here could hide data or lower its version, so we refuse."""
+
+
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -168,7 +172,31 @@ class Database:
         self.conn.row_factory = sqlite3.Row
         for pragma in ("journal_mode=WAL", "foreign_keys=ON", "secure_delete=ON"):
             self.conn.execute(f"PRAGMA {pragma}")
-        self.conn.executescript(SCHEMA)
+        found = self.conn.execute("PRAGMA user_version").fetchone()[0]
+        if found > SCHEMA_VERSION:
+            self.conn.close()
+            raise NewerDatabaseError(
+                f"Your Link data was saved by a newer version of Link (data version {found}; this copy "
+                f"understands up to {SCHEMA_VERSION}). Nothing was changed. Update Link to the latest version, then open it again.")
+        try:
+            # One transaction for the whole upgrade: if any step fails, the database stays exactly as it was.
+            # BEGIN is inside the script because executescript() may commit an open transaction before it runs.
+            self.conn.executescript("BEGIN IMMEDIATE;\n" + SCHEMA)
+            self._migrate()
+            self.conn.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+            self.conn.execute("COMMIT")
+        except BaseException:
+            if self.conn.in_transaction:
+                self.conn.execute("ROLLBACK")
+            self.conn.close()
+            raise
+        try:
+            os.chmod(self.path, 0o600)
+        except OSError:
+            pass
+
+    def _migrate(self) -> None:
+        """Additive upgrades for databases made by earlier versions. Runs inside _open()'s transaction."""
         columns = {r[1] for r in self.conn.execute("PRAGMA table_info(items)")}
         for column in ("category", "profile_link"):
             if column not in columns:
@@ -182,11 +210,6 @@ class Database:
                             ("interaction_id", "INTEGER REFERENCES interactions(id) ON DELETE SET NULL")):
             if column not in have:
                 self.conn.execute(f"ALTER TABLE encounter_candidates ADD COLUMN {column} {ddl}")
-        self.conn.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
-        try:
-            os.chmod(self.path, 0o600)
-        except OSError:
-            pass
 
     def q(self, sql: str, params: tuple | list = ()) -> list[dict[str, Any]]:
         with self.lock:

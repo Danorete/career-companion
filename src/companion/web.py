@@ -50,6 +50,7 @@ from starlette.routing import Mount
 from . import connectors
 from .app import STATIC, create_app
 from .config import Settings, load_google_client_file
+from .db import NewerDatabaseError
 from .keys import EncryptedFileSecrets
 from .security import CSRF_HEADER, MAX_BODY_BYTES, OAUTH_CALLBACK_PATH, SAFE_METHODS, SECURITY_HEADERS
 
@@ -592,7 +593,11 @@ def create_web_app(cfg: WebConfig, *, transport: httpx.BaseTransport | None = No
             response = _deny(404, "not found")
             await response(scope, receive, send)
             return
-        inner = await asyncio.to_thread(pool.get, account)
+        try:
+            inner = await asyncio.to_thread(pool.get, account)
+        except NewerDatabaseError as exc:
+            await _page(str(exc), 503)(scope, receive, send)
+            return
         await inner(scope, receive, send)
 
     app.router.routes.append(Mount("", app=personal_copy))

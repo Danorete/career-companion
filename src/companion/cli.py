@@ -9,6 +9,7 @@ import sys
 import webbrowser
 
 from .config import Settings
+from .db import NewerDatabaseError
 
 
 def _tip_if_client_file_is_open() -> None:
@@ -265,7 +266,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not args.command:
         args = parser.parse_args(["run"])
-    return args.func(args)
+    try:
+        return args.func(args)
+    except NewerDatabaseError as exc:
+        print(f"Can't start: {exc}")
+        return 2
 
 
 if __name__ == "__main__":

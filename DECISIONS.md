@@ -570,3 +570,27 @@ Link handed back the copy already running, which still runs the code it started 
     repository.
   - `--status` reports the hook; `--uninstall` removes it with the app.
 - Not part of this: pulling updates automatically. Link never runs git by itself; the person decides when to update.
+
+## D57 — Database upgrades run as one transaction, and a newer database is refused (2026-12-05)
+Status: built and tested (`tests/test_db_upgrade.py`).
+
+Why: this branch moves the database from version 6 to 8, and the Workflow feature adds version 9. A review found two
+gaps. The upgrade ran step by step, so a failure halfway left a half-upgraded file. Any copy of Link also wrote its own
+version number on open, so an older copy could open a newer database and stamp it with a lower number.
+
+- **One transaction.** `Database._open()` runs the schema, every additive migration (`Database._migrate()`) and the
+  version stamp in a single `BEGIN IMMEDIATE` … `COMMIT`. If any step fails, it rolls back and the file stays exactly
+  as it was. The next start tries again.
+- **A newer database is refused.** If the file's `user_version` is higher than `SCHEMA_VERSION`, `_open()` raises
+  `NewerDatabaseError` before changing anything. The message says what happened and to update Link. It names no file
+  path, because the web version shows it to the person.
+  - The command line prints "Can't start: …" and exits with code 2 instead of a traceback.
+  - The web version answers that person's requests with a small 503 page carrying the same message.
+- **The upgrade test uses a real version 6 file.** `tests/fixtures/schema_v6.sql` is the schema a version 6 Link
+  (main before PR #8) creates. The test upgrades it and checks every table and column matches a fresh database.
+  Each future version bump should keep that test passing.
+
+Next, recorded here so it isn't lost (Workflow: Guided / Maintain):
+- The Guided / Maintain switch also appears as a small toggle or link on Today, not only in Settings.
+- In Maintain, when a Due Today person is selected or discussed, the live assistant offers a short check-in message
+  draft for that person, for the user to review and send themselves.
