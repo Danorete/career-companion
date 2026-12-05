@@ -34,10 +34,10 @@ experience becomes the **Guided** workflow and stays the default.
 - **One entry per person.** If someone is due by cadence and also has a pending reminder, Today shows them once,
   with both reasons.
 
-## Step 1: data and setting (this change)
+## Step 1: data and setting (built, D58)
 
 - Database version 9 adds `items.follow_up_every_days` (`INTEGER`, null, or 14/30/60 enforced by a `CHECK`) and
-  `items.cadence_set_at` (`TEXT`, ISO time in UTC). It is added in `Database._migrate()`, inside the D57
+  `items.cadence_set_at` (`TEXT`, the local date the cadence was turned on; see D59). It is added in `Database._migrate()`, inside the D57
   transaction.
 - `services.get_workflow(db)` and `services.set_workflow(db, value)` read and write the `kv` key `workflow`.
   A missing or unknown value reads as `guided`.
@@ -47,7 +47,7 @@ experience becomes the **Guided** workflow and stays the default.
   database has, and keep their rows. The workflow defaults to Guided, saves, survives a restart, refuses unknown
   values, and an unexpected stored value reads as Guided.
 
-## Step 2: cadence and Due Today on Today
+## Step 2: cadence and Due Today on Today (built, D59)
 
 - On a person's page, the user can set the cadence to none, every 14, every 30 or every 60 days. Setting it records
   `cadence_set_at`; clearing it clears both columns.

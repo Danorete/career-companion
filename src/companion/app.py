@@ -340,6 +340,10 @@ class DismissIn(In):
     scope: Literal["event", "person"] = "event"
 
 
+class CadenceIn(In):
+    every_days: Literal[14, 30, 60] | None  # required: send null to turn it off
+
+
 class WorkflowIn(In):
     workflow: Literal["guided", "maintain"]
 
@@ -709,6 +713,10 @@ def create_app(settings: Settings, ai_client: AIClient | None = None, calendar=N
     @app.put("/api/people/{pid}")
     def person_edit(pid: int, body: PersonIn) -> dict:
         return people.save_person(db, pid, body.model_dump())
+
+    @app.put("/api/people/{pid}/cadence")
+    def person_cadence(pid: int, body: CadenceIn) -> dict:
+        return people.set_cadence(db, pid, body.every_days, services.local_today(settings))
 
     @app.post("/api/guide/connection")
     def guide_save(body: GuideIn) -> dict:

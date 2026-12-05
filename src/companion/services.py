@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from . import context, store
+from . import context, followups, store
 from .ai import AIUnavailable, CompanionTurn, CompareOut, DraftOut, ExtractOut, Gateway
 from .config import Settings
 from .db import Database, now
@@ -75,7 +75,15 @@ def today_view(db: Database, settings: Settings, minutes: int) -> dict:
                     + " ".join(top.reasons[:2])
                     + (f" You left it at: {left}" if left and left != store.STATE_NOTES["suggested"] else ""))
     active = active_session(db)
+    workflow = get_workflow(db)
+    due = followups.due_today(db, today) if workflow == "maintain" else None
+    if due is not None:
+        # A reminder shown in Due Today is not listed again under reminders.
+        merged = {r["reminder_id"] for p in due for r in p["reasons"] if r["kind"] == "reminder"}
+        reminders = [r for r in reminders if r["id"] not in merged]
     return {
+        "workflow": workflow, "due_today": due,
+        "cadence_prompt": followups.cadence_prompt(db) if due == [] else [],
         "minutes": minutes, "greeting": greeting, "days_away": days_away,
         # Only a session the user started on a specific action has a timer.
         "session": active if active and active["focus_action_id"] else None,

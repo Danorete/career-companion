@@ -25,7 +25,7 @@
   });
   const S = {
     csrf: "", ai: {}, budget: {}, onboarding: {}, enums: {}, hasSample: false, setup: null, addKind: null,
-    tab: "today", minutes: store.get("minutes", 20), skipped: new Set(), session: null, timeUpSaid: null,
+    tab: "today", workflow: "guided", minutes: store.get("minutes", 20), skipped: new Set(), session: null, timeUpSaid: null,
     contextItem: null, itemCompare: null, busy: 0, attachImport: null, compare: null, open: new Set(), editEvidence: null, evidenceForm: false, pasteKind: "job_description",
     draft: { action_id: null, purpose: "outreach", audience: "", evidence_ids: new Set(), instruction: "",
              shareable_note: "", include_item_context: false, current: null },
@@ -261,7 +261,7 @@
   // ---- status, sidebar, session timer ---------------------------------------------------
   async function refreshStatus() {
     const b = await api("GET", "/api/bootstrap");
-    Object.assign(S, { demo: b.demo, csrf: b.csrf, ai: b.ai, budget: b.budget, onboarding: b.onboarding, enums: b.enums, hasSample: b.has_sample, setup: b.setup, journey: b.journey, calendar: b.calendar, hosted: !!b.hosted });
+    Object.assign(S, { demo: b.demo, csrf: b.csrf, ai: b.ai, budget: b.budget, onboarding: b.onboarding, enums: b.enums, hasSample: b.has_sample, setup: b.setup, journey: b.journey, calendar: b.calendar, hosted: !!b.hosted, workflow: b.workflow || "guided" });
     document.body.dataset.hosted = S.hosted ? "1" : "";
     applyMode(b.ui_mode);
     if (!S.contextItem) $("chat-input").placeholder = chatPlaceholder();
@@ -834,17 +834,21 @@
     const all = [view.recommended].concat(view.alternatives).filter(Boolean);
     const options = all.filter((o) => !S.skipped.has(o.action.id));
     const date = new Date(view.today + "T12:00:00").toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
-    const page = h("div", { class: "page today-page" }, h("div", { class: "briefing-date" }, h("span", {class: "workspace-label", text: pick("YOUR CONNECTION STUDIO", "")}), h("span", {text: date})), sampleNotice());
+    S.workflow = view.workflow;
+    const maintain = view.workflow === "maintain";  // D59: a daily check-in list instead of the beginner path
+    const page = h("div", { class: "page today-page" + (maintain ? " is-maintain" : "") }, h("div", { class: "briefing-date" }, h("span", {class: "workspace-label", text: pick("YOUR CONNECTION STUDIO", "")}), h("span", {text: date})), workflowSwitch(true), sampleNotice());
     root.append(page);
-    if (!isDev() && S.journey && !S.tour) { const track = startPage.compact(S.journey); if (track) page.append(track); }  // how far you've come (D55)
+    if (!isDev() && S.journey && !S.tour && !maintain) { const track = startPage.compact(S.journey); if (track) page.append(track); }  // how far you've come (D55)
     const hasPeople=items.some(item=>item.kind==='relationship');
-    if (!isDev() && !hasPeople) { page.append(startCard()); return; }
-    page.append(...[todayHeader(hasPeople), isDev() ? dailyShortcuts() : setupLine()].filter(Boolean));  // append(null) would print "null"
+    if (!isDev() && !hasPeople && !maintain) { page.append(startCard()); return; }
+    page.append(...[maintain ? maintainHeader() : todayHeader(hasPeople), isDev() ? dailyShortcuts() : setupLine()].filter(Boolean));  // append(null) would print "null"
     await checkinCard(page);
-    if (options.length) page.append(hero(options[0], view.today));
+    if (maintain) page.append(dueToday(view, hasPeople));
+    else if (options.length) page.append(hero(options[0], view.today));
     else if (all.length) page.append(h("section", { class: "state" }, h("h2", { text: "That's everything set aside for today." }),
       h("p", { class: "hero-meta", text: "Nothing was changed. Your to-dos are still there." }), h("div", {}, btn("Show them again", () => { S.skipped.clear(); render(); }))));
     else page.append(dailyEmpty(hasPeople));
+    if (maintain && !hasPeople) return;
     // User version: the hero is the one thing. Everything else waits behind "More for today".
     const more = isDev() ? null : h("details", { class: "more-today" }, h("summary", { text: "More for today" }));
     const sink = more || page;
@@ -852,7 +856,7 @@
     await workflows.todayTools(sink,true);
     await todayPeople(sink,items.filter(i=>i.kind==="relationship"));
 
-    const rest = options.slice(1);
+    const rest = maintain ? options : options.slice(1);  // in Maintain there is no hero, so every to-do waits here
     const tucked = h("section", { class: "section", "aria-label": "Everything else" }, h("div", { class: "eyebrow", text: "Next, at your pace" }));
     const list = h("div", {});
     if (rest.length) list.append(disc("others", plural(rest.length, "other thing", "other things") + " you could do", rest.map((o) => o.action.title.replace("[SAMPLE] ", "")).join("; "),
@@ -872,6 +876,90 @@
     list.append(disc("add", "Add a to-do or reminder", "", actionForm(items), reminderForm()));
     tucked.append(list);
     sink.append(tucked);
+  }
+  // ---- workflow: Guided or Maintain (D58, D59) -----------------------------------------
+  const WORKFLOWS = [["guided", "Guided", "Step-by-step help to build your network, one person at a time."],
+                     ["maintain", "Maintain", "A short daily list of who to check in with, at the pace you choose."]];
+  function workflowSwitch(compact) {
+    const pickOne = async (id) => {
+      if (id === S.workflow) return;
+      const out = await act(() => api("PUT", "/api/settings/workflow", { workflow: id }));
+      if (!out) return;
+      S.workflow = out.workflow;
+      toast(id === "maintain" ? "Maintain: Today now shows who to check in with." : "Guided: Today shows your next step again.");
+      render();
+    };
+    const group = h("div", { class: "workflow-switch" + (compact ? " compact" : ""), role: "radiogroup", "aria-label": "Workflow" },
+      WORKFLOWS.map(([id, name, text]) => h("button", { type: "button", role: "radio", class: "workflow-option", "data-workflow": id,
+        "aria-checked": String(S.workflow === id), tabindex: S.workflow === id ? 0 : -1, onclick: () => pickOne(id) },
+        h("strong", { text: name }), h("span", { class: "workflow-text", text }))));
+    group.addEventListener("keydown", (e) => {
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+      e.preventDefault();
+      pickOne(S.workflow === "guided" ? "maintain" : "guided");
+    });
+    return group;
+  }
+  function maintainHeader() {
+    return h("header", { class: "daily-intro" }, h("div", {}, h("h1", { text: "Who to check in with today." }),
+      h("p", { text: "People come back here when it’s been as long as you chose. Logging a conversation takes them off the list." })));
+  }
+  const dayLabel = (iso) => iso ? new Date(iso.slice(0, 10) + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "";
+  const CADENCES = [[null, "None"], [14, "14d"], [30, "30d"], [60, "60d"]];
+  async function setCadence(personId, days, said) {
+    const out = await act(() => api("PUT", "/api/people/" + personId + "/cadence", { every_days: days }), said);
+    if (out) render();
+    return out;
+  }
+  function dueReason(r) {
+    return r.kind === "cadence" ? "Every " + r.every_days + " days" : "Reminder: " + r.text;
+  }
+  function dueToday(view, hasPeople) {
+    const due = view.due_today || [];
+    const box = h("section", { class: "due-today", "aria-label": "Due today" });
+    if (due.length) {
+      box.append(h("div", { class: "section-title" }, h("h2", { text: "Due today" }), h("span", { class: "muted small", text: plural(due.length, "person", "people") })),
+        h("ul", { class: "due-list" }, due.map((p) => h("li", { class: "due-row" },
+          h("button", { type: "button", class: "due-name", onclick: () => { S.selectedPerson = p.id; S.personSection = "overview"; go("people"); } },
+            h("strong", { text: p.name }), h("span", { class: "muted small", text: [p.org, p.last_on ? "Last talked " + dayLabel(p.last_on) : "No conversation logged yet"].filter(Boolean).join(" · ") })),
+          h("span", { class: "due-why" }, p.reasons.map((r) => h("span", { class: "muted small", text: dueReason(r) })),
+            p.days_overdue > 0 ? chip(plural(p.days_overdue, "day", "days") + " overdue", "warn") : chip("Due today")),
+          h("span", { class: "row" }, btn("Log a conversation", () => { S.logPerson = p.id; go("quicklog"); }, "primary"),
+            p.reasons.filter((r) => r.kind === "reminder").map((r) => btn("Reminder done", async () => { await act(() => api("POST", "/api/reminders/" + r.reminder_id + "/done")); render(); }, "quiet")))))));
+      return box;
+    }
+    const prompt = view.cadence_prompt || [];
+    if (prompt.length) {
+      box.classList.add("is-empty");
+      box.append(h("h2", { text: "Nobody is due today." }),
+        h("p", { class: "muted", text: "Assign a follow-up cadence to the people you want to keep in touch with. They’ll show up here when it’s time." }),
+        h("ul", { class: "due-list" }, prompt.map((p) => h("li", { class: "due-row is-prompt" },
+          h("span", { class: "due-name" }, h("strong", { text: p.name }), h("span", { class: "muted small", text: [p.org, p.last_on ? "Last talked " + dayLabel(p.last_on) : "No conversation logged yet"].filter(Boolean).join(" · ") })),
+          h("span", { class: "cadence-quick" }, h("span", { class: "muted small", "aria-hidden": "true", text: "Every" }),
+            h("span", { class: "cadence-picker", role: "group", "aria-label": "Check in with " + p.name + " every" },
+              CADENCES.slice(1).map(([days, text]) => h("button", { type: "button", class: "cadence-option", "aria-label": days + " days",
+                onclick: () => setCadence(p.id, days, "Check in with " + p.name + " every " + days + " days.") }, text))))))));
+      return box;
+    }
+    box.classList.add("is-empty");
+    if (!hasPeople) box.append(h("h2", { text: "Nobody in Link yet." }), h("p", { class: "muted", text: "Add the people you want to keep in touch with, then choose how often." }),
+      h("div", { class: "row" }, btn("Add someone I know", () => guide.open(), "primary"), btn(pick("Import connections", "Add contacts"), () => sources.open("connections"), "quiet")));
+    else box.append(h("h2", { text: "Nobody is due today." }), h("p", { class: "muted", text: "Everyone with a check-in rhythm is up to date." }));
+    return box;
+  }
+  function cadenceControl(person) {
+    const now = new Date(), today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+    const due = person.follow_up_due_on;
+    const status = person.category === "paused" ? "Paused: no check-ins until you resume this connection."
+      : !person.follow_up_every_days ? "No rhythm set. Choose one to see " + person.name + " in Due Today when it’s time."
+      : due && due <= today ? "Due now. Log a conversation to reset it."
+      : "Next check-in " + dayLabel(due) + ".";
+    const current = person.follow_up_every_days || null;
+    const group = h("div", { class: "cadence-picker", role: "radiogroup", "aria-label": "Check in every" },
+      CADENCES.map(([days, text]) => h("button", { type: "button", role: "radio", class: "cadence-option", "aria-checked": String(current === days),
+        "aria-label": days ? "Every " + days + " days" : "No check-in rhythm",
+        onclick: () => { if (current !== days) setCadence(person.id, days, days ? "Check in every " + days + " days." : "Check-in rhythm turned off."); } }, text)));
+    return h("section", { class: "cadence-control" }, h("span", { class: "eyebrow", text: "Check in every" }), group, h("p", { class: "muted small", text: status }));
   }
   async function todayPeople(page,items) {
     if(!items.length)return;
@@ -1115,7 +1203,8 @@
       panel.append(h('div',{class:'person-context stack'},h('span',{class:'eyebrow',text:'How you know each other'}),h('p',{text:person.context||'Your story with this person is still taking shape. A quick log can hold the fragments.'}),
         person.notes?disc('private-person','Private planning notes','Only shared with planning when selected',h('p',{text:person.notes})):null),
         h('div',{class:'row person-primary-actions'},btn('Log interaction',()=>{S.logPerson=person.id;go('quicklog');},'primary'),btn('Prepare a message',()=>workflows.open({mode:'prepare',item_id:person.id})),btn('Think with Link',()=>{scopePerson(person);setDock(true);},'quiet')),
-        h('section',{class:'person-next-summary'},h('span',{class:'eyebrow',text:'Next, when you’re ready'}),h('p',{text:person.next_action?.title||'No step chosen. There’s no need to invent one.'}),btn(person.next_action?'Review next step':'Choose a next step',()=>{S.personSection='next';render();},'quiet')));
+        h('section',{class:'person-next-summary'},h('span',{class:'eyebrow',text:'Next, when you’re ready'}),h('p',{text:person.next_action?.title||'No step chosen. There’s no need to invent one.'}),btn(person.next_action?'Review next step':'Choose a next step',()=>{S.personSection='next';render();},'quiet')),
+        cadenceControl(person));
       await workflows.personTools(panel,person);
       if(person.email){const e=person.email,d=new Date(e.last_at);panel.append(h('p',{class:'muted small email-last',text:(e.last_direction==='sent'?'You last wrote them ':'They last wrote you ')+(isNaN(d)?'':'on '+d.toLocaleDateString(undefined,{month:'short',day:'numeric'}))+'. From your email dates only.'}));}
       panel.append(h('div',{class:'section-title'},h('h3',{text:'Recent moments'}),btn('See conversations',()=>{S.personSection='conversations';render();},'quiet')),
@@ -1622,6 +1711,8 @@
     const s = b.status, level = s.level === "hard_stop" ? "bad" : s.level === "warn" ? "warn" : "";
     const page = h("div", { class: "page" }, pageHead(pick("Settings & data", "Settings"), pick(here("Setup, AI mode, spending, and everything stored on this Mac.", "Setup, AI mode, spending, and everything stored in your account."), "Your data, and how the AI works.")));
     root.append(page);
+    page.append(h("section", { class: "section" }, h("h3", { text: "Workflow" }),
+      h("p", { class: "muted small", text: "How Today works. You can switch at any time; nothing is lost either way. Also on Today." }), workflowSwitch(false)));
     page.append(h("section",{class:"section"},h("h3",{text:pick("Your networking sources","Add contacts")}),h("p",{text:pick("Import a LinkedIn snapshot, choose conversation excerpts or prepare from a calendar file.","Bring in your LinkedIn contacts file, messages you choose, or a calendar file.")}),btn(pick("Open Sources & imports","Add contacts"),()=>go("sources"),"quiet")));
     page.append(h("section", {class:"section"}, h("h3",{text:"Meet Link"}), isDev() ? btn("Take the guided walkthrough",()=>window.LinkGuide.start(),"quiet")
       : h("div", {class:"row"}, btn("How Link works", () => go("start"), "quiet"), btn("Take the tour", takeTour, "quiet"))));
