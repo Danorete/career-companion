@@ -14,4 +14,4 @@ Rules:
 Read `TESTING.md` before writing or changing a test. In short: run `python -m pytest -q` and keep it green;
 every bug fix gets a test that fails without the fix; never call the real AI provider (use the `mock_ai`
 fixture); all test data is invented; when you write a test, break the code on purpose and confirm the test
-fails before keeping it. CI (`.github/workflows/tests.yml`) runs the suite on every push and pull request.
+fails before keeping it. CI (`.github/workflows/tests.yml`) runs the suite on every pull request and every push to `main`.

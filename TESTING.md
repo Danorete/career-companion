@@ -15,7 +15,7 @@ AI assistant writes them the same way.
 .venv/bin/python -m pytest -q
 ```
 
-GitHub Actions runs the same command on every push and pull request (`.github/workflows/tests.yml`), on
+GitHub Actions runs the same command on every pull request and every push to `main` (`.github/workflows/tests.yml`), on
 Python 3.11, 3.12 and 3.13 on Linux, and on macOS. A red run means the change does not merge.
 
 ## Rules
