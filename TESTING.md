@@ -23,9 +23,10 @@ Python 3.11, 3.12 and 3.13 on Linux, and on macOS. A red run means the change do
 1. **Every change keeps the suite green, and CI checks it.** Why: nothing else catches a regression before
    it reaches your own data, and "it passed on my machine" is not a record anyone can check.
 2. **Every bug fix includes a test that fails without the fix.** Why: the same bug cannot quietly come back.
-3. **Every privacy, money or confirmation rule in `DECISIONS.md` has a test that proves it, and the test
-   module names the decision** (for example `"""Planning/drafting separation (D5) ..."""`). Why: those rules
-   are the promises Link makes; if a rule has no test, nobody knows whether it still holds.
+3. **Every privacy, money or confirmation rule in `DECISIONS.md` has a test that proves it. When you add or
+   change a test module that protects one, name the decision in its docstring** (for example
+   `"""Planning/drafting separation (D5) ..."""`). Why: those rules are the promises Link makes; if a rule
+   has no test, nobody knows whether it still holds, and the name lets you find its tests by searching.
 4. **A test that checks something is absent first proves it could have been present.** Seed a canary value,
    show it reaches the place it is allowed to go, then assert it is missing where it is not allowed. Why: an
    absence check passes on its own when the data was never seeded, so it can be green and prove nothing.
