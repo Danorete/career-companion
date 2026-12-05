@@ -1,8 +1,11 @@
 name: Tests
 
 on:
+  # Pull requests are tested on their own; pushes only on main, so no job runs twice.
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
