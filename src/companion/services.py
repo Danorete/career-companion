@@ -165,7 +165,8 @@ def _valid_proposal(p) -> dict | None:
     return None
 
 
-def chat_turn(db: Database, gateway: Gateway, settings: Settings, message: str, import_id: int | None, context_item_id: int | None = None) -> dict:
+def chat_turn(db: Database, gateway: Gateway, settings: Settings, message: str, import_id: int | None, context_item_id: int | None = None,
+              view: str | None = None) -> dict:
     session = ensure_session(db)
     import_row = store.get(db, "imports", import_id) if import_id else None
     previous = db.one("SELECT value FROM kv WHERE key='chat_context_item'")
@@ -175,8 +176,14 @@ def chat_turn(db: Database, gateway: Gateway, settings: Settings, message: str, 
         session = ensure_session(db)
     db.run("INSERT INTO kv(key,value) VALUES('chat_context_item',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (scope,))
     tainted = int(bool(import_row or context_item_id))
+    workflow = get_workflow(db)
+    # D60: the browser names the view; the server builds the rest from the same query Today uses.
+    due = followups.due_today(db, local_today(settings)) if workflow == "maintain" else []
+    # Guided with no view says nothing the prompt doesn't already assume, so it adds no block.
+    screen = context.screen_state(workflow, view, due, context_item_id) if view or workflow == "maintain" else ""
     system, user, meta = context.planning_context(
-        db, session, message, import_row, options_text(db, settings, session["minutes"]), context_item_id)
+        db, session, message, import_row, options_text(db, settings, session["minutes"]), context_item_id,
+        workflow=workflow, screen=screen)
     store.insert(db, "messages", session_id=session["id"], role="user", content=message, has_import=tainted)
     try:
         turn = gateway.call("companion_turn", system, user, CompanionTurn, session_id=session["id"], meta=meta)

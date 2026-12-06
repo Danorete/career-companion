@@ -30,3 +30,6 @@ client_secret*.json
 google-client*.json
 google-web-client*.json
 *.apps.googleusercontent.com.json
+
+# Screenshots and logs the Playwright MCP writes during browser checks
+.playwright-mcp/

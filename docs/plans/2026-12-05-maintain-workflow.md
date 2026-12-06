@@ -60,17 +60,17 @@ experience becomes the **Guided** workflow and stays the default.
 - Switching back to Guided keeps every cadence and only hides the queue.
 - Known limit, recorded and not fixed here: `local_today()` uses a single `settings.timezone` per running copy.
 
-## Step 3: a screen-aware assistant
+## Step 3: a screen-aware assistant (built, D60)
 
-- The browser sends only a view name from a fixed list (for example `today`, `person`). The server builds
+- The browser sends only a view name from a fixed list (the hash router's pages, for example `today`, `people`). The server builds
   everything else from the database: the Workflow, and in Maintain the Due Today list from the same query Today
   uses.
 - The screen context has at most 10 people. For each, it has only id, name, category, the date of the last
   conversation and the cadence. It leaves out `private_notes` and `shareable_context`. It is wrapped as
   `wrap_untrusted("screen_state", ..., limit≈1500)`.
-- **In Maintain, when someone on the Due Today list is selected or discussed, the assistant offers a short
-  check-in message draft for that person,** based on the last conversation, for the user to review and send
-  themselves. It never sends anything.
+- **In Maintain, the assistant offers a short check-in message draft** for someone on the Due Today list only when
+  the user asks to reach out, asks what to say, or starts a check-in. It adds no draft when the user is only logging
+  a finished conversation, and skips beginner walkthroughs unless asked. It never sends or saves anything.
 - Tests: the context is capped and leaves out private fields; a view name outside the list is refused; Guided adds
   no Due Today list; text in a contact's name that looks like an instruction stays inside the fence.
 

@@ -639,7 +639,7 @@
     say("user", text);
     const attached = S.attachImport;
     S.attachImport = null; renderAttach();
-    const r = await thinking(() => act(() => api("POST", "/api/chat", { message: text, context_item_id: S.contextItem ? S.contextItem.id : null, import_id: attached ? attached.id : null })));
+    const r = await thinking(() => act(() => api("POST", "/api/chat", { message: text, view: S.tab, context_item_id: S.contextItem ? S.contextItem.id : null, import_id: attached ? attached.id : null })));
     if (!r) return;
     if (r.reply) say("companion", r.reply); else say("system", isDev() ? r.unavailable + " Your message was saved." : "I can’t answer right now. Your message is saved.");
     r.proposals.forEach(proposalCard);

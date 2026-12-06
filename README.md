@@ -212,7 +212,7 @@ Keyboard: Tab reaches everything, a "Skip to main content" link comes first, Ent
 
 ## Test results
 
-`462 passed` on Linux, Python 3.12, 2026-12-05. GitHub Actions runs the suite on every pull request and
+`480 passed` on macOS, Python 3.12, 2026-12-05. GitHub Actions runs the suite on every pull request and
 every push to `main`, on Linux and macOS (`.github/workflows/tests.yml`). How tests are written here is in
 `TESTING.md`. Coverage by acceptance criterion:
 

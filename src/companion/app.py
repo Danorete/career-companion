@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import services, store, people, coaching, network_imports, encounters, connectors, nudges, nudge_agent, launcher, mailbook, guide
+from . import context, services, store, people, coaching, network_imports, encounters, connectors, nudges, nudge_agent, launcher, mailbook, guide
 from .ai import AIClient, AIUnavailable, CompanionTurn, Gateway, build_client
 from .budget import Budget
 from .config import Settings, default_data_dir
@@ -170,6 +170,7 @@ class ImportIn(In):
 
 class ChatIn(In):
     context_item_id: int | None = None
+    view: Literal[context.SCREEN_VIEWS] | None = None  # the page the user is on (D60); never a list or screen text
     message: str = Field(min_length=1, max_length=4000)
     import_id: int | None = None
 
@@ -503,7 +504,7 @@ def create_app(settings: Settings, ai_client: AIClient | None = None, calendar=N
             need("imports", body.import_id)
         if body.context_item_id:
             need("items", body.context_item_id)
-        return services.chat_turn(db, gateway, settings, body.message, body.import_id, body.context_item_id)
+        return services.chat_turn(db, gateway, settings, body.message, body.import_id, body.context_item_id, body.view)
 
     @app.get("/api/proposals")
     def proposals() -> list[dict]:
