@@ -23,6 +23,7 @@ Requires Python 3.11 or newer. Don't use the system `/usr/bin/python3`; install 
 git clone https://github.com/Danorete/career-companion.git
 cd career-companion
 python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.lock   # pinned versions; newer FastAPI breaks the app
 .venv/bin/pip install -e ".[dev]"
 .venv/bin/python -m pytest -q      # run the current test suite
 .venv/bin/companion run
