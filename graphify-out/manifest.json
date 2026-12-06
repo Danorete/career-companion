@@ -78,8 +78,8 @@
     "semantic_hash": ""
   },
   "src/companion/services.py": {
-    "mtime": 1796519619.5240693,
-    "seen": 1796519658.6352808,
+    "mtime": 1796520189.0074077,
+    "seen": 1796520209.66497,
     "ast_hash": "11641a9f6148f3d2c62149bc7530b344",
     "semantic_hash": ""
   },
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796519639.0382624,
-    "seen": 1796519658.635799,
-    "ast_hash": "376eb9c220444fbefd58e282ce88e587",
+    "mtime": 1796520194.901048,
+    "seen": 1796520209.6654458,
+    "ast_hash": "7453428ea32ea38d2fd322b5ff8977c7",
     "semantic_hash": ""
   },
   "src/companion/static/fonts/LICENSE-Inter.txt": {
@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "tests/test_screen_state.py": {
-    "mtime": 1796519600.0837388,
-    "seen": 1796519658.635679,
-    "ast_hash": "4d7828d6fb70dc51402cd4a4d11655b2",
+    "mtime": 1796520187.3575096,
+    "seen": 1796520209.665319,
+    "ast_hash": "223471ae8c490cfe8f672e8328397f11",
     "semantic_hash": ""
   },
   ".agents/skills/web-design-guidelines/SKILL.md": {

@@ -1,17 +1,17 @@
 # Graph Report - career-companion  (2026-12-05)
 
 ## Corpus Check
-- 110 files · ~137,272 words
+- 110 files · ~137,314 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 2, .woff2 2, .css 2)
 
 ## Summary
-- 2066 nodes · 5468 edges · 108 communities (84 shown, 24 thin omitted)
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 626 edges (avg confidence: 0.89)
+- 2068 nodes · 5472 edges · 101 communities (81 shown, 20 thin omitted)
+- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 627 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `28cf2b44`
+- Built from commit: `b67e1fa9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,7 +21,7 @@
 - create_app
 - app.js
 - test_ai_gateway.py
-- pytest
+- Budget
 - Database
 - test_workflows.py
 - tests/test_validate_and_ranking.py
@@ -35,7 +35,7 @@
 - chrome-devtools
 - Progress
 - rows
-- config.py
+- ai.py
 - test_connection_coaching.py
 - Database
 - create
@@ -52,7 +52,7 @@
 - Secrets
 - nudges.py
 - Connection Studio design pass
-- encounters.py
+- insert
 - Coaching playbook
 - Link — handoff
 - Link Coach
@@ -60,6 +60,7 @@
 - Guidance
 - Plain language
 - test_mail.py
+- budget.py
 - Examples
 - Link Coach: paste-ready Gem
 - test_due_today.py
@@ -75,11 +76,11 @@
 - connection_plans
 - json
 - nudge_agent.py
-- check_walkthrough_browser.py
+- WebConfig
 - Database
-- check_web_browser.py
-- conftest.py
-- check_companion_browser.py
+- launcher_key_ok
+- pytest
+- web.py
 - Accounts
 - test_calendar_connect.py
 - create
@@ -87,10 +88,8 @@
 - Settings
 - ConnectorError
 - calendar_provider
-- Notifier
+- check_evidence
 - Plan: the Maintain workflow (follow-up cadence, Due Today, screen-aware assistant)
-- Security
-- test_db_upgrade.py
 - Settings
 - ConnectorTransport
 - delete
@@ -98,16 +97,11 @@
 - security.py
 - test_security.py
 - journey
-- build_notifier
 - Plain-language backlog (from the D53 audit, 2026-11-19)
-- Usage
+- test_budget.py
 - pytest
-- default_data_dir
 - coaching.py
-- check_guide_browser.py
 - Web Interface Guidelines
-- hooks_in
-- test_installing_builds_the_app_with_osacompile
 - connectors.py
 - create_web_app
 - NewerDatabaseError
@@ -125,37 +119,37 @@
 6. `api()` - 43 edges
 7. `RuleError` - 42 edges
 8. `render()` - 41 edges
-9. `act()` - 37 edges
-10. `insert()` - 37 edges
+9. `insert()` - 37 edges
+10. `act()` - 37 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Verified platform facts (official docs, checked 2026-11-10)` --references--> `Usage`  [INFERRED]
+  DECISIONS.md → src/companion/budget.py
 - `Step 2: cadence and Due Today on Today (built, D59)` --references--> `local_today()`  [INFERRED]
   docs/plans/2026-12-05-maintain-workflow.md → src/companion/services.py
-- `D60 — The Maintain workflow, step 3: the assistant knows the screen and the workflow (2026-12-05)` --references--> `screen_state()`  [INFERRED]
-  DECISIONS.md → src/companion/context.py
-- `D59 — The Maintain workflow, step 2: Due Today, the cadence control and the switch on Today (2026-12-05)` --references--> `local_today()`  [INFERRED]
-  DECISIONS.md → src/companion/services.py
-- `Decisions` --references--> `fx()`  [INFERRED]
-  DECISIONS.md → src/companion/static/app.js
-- `Testing` --references--> `mock_ai()`  [INFERRED]
-  AGENTS.md → tests/conftest.py
+- `Test results` --references--> `test_egress_refuses_everything_but_the_provider_api()`  [INFERRED]
+  README.md → tests/test_ai_gateway.py
+- `Test results` --references--> `test_failed_call_is_charged_conservatively()`  [INFERRED]
+  README.md → tests/test_ai_gateway.py
+- `Test results` --references--> `test_model_cannot_change_action_state_or_evidence()`  [INFERRED]
+  README.md → tests/test_privacy_and_injection.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (108 total, 24 thin omitted)
+## Communities (101 total, 20 thin omitted)
 
 ### Community 0 - "need"
-Cohesion: 0.11
-Nodes (18): Workflow improvements, action_add(), action_edit(), action_note(), chat(), draft_copied(), draft_generate(), draft_restore() (+10 more)
+Cohesion: 0.12
+Nodes (17): Workflow improvements, action_add(), action_edit(), action_note(), draft_copied(), draft_generate(), draft_restore(), draft_save() (+9 more)
 
 ### Community 1 - "test_web.py"
 Cohesion: 0.08
-Nodes (35): EncryptedFileSecrets, b64(), browser(), config(), csrf(), FakeGoogle, folders(), sign_in() (+27 more)
+Nodes (36): EncryptedFileSecrets, _b64url(), b64(), browser(), config(), csrf(), FakeGoogle, folders() (+28 more)
 
 ### Community 2 - "create_app"
-Cohesion: 0.05
-Nodes (33): create_app(), action_state(), checkin_answer(), connection_follow_up_dismiss(), connection_follow_ups(), email_contact_dismiss(), email_contact_keep(), email_contacts_pending() (+25 more)
+Cohesion: 0.04
+Nodes (35): create_app(), action_state(), actions_list(), checkin_answer(), connection_follow_up_dismiss(), email_contact_dismiss(), email_contact_keep(), email_contacts_pending() (+27 more)
 
 ### Community 3 - "app.js"
 Cohesion: 0.07
@@ -165,12 +159,12 @@ Nodes (118): act(), actionForm(), api(), applyMode(), applyTheme(), cadenceContr
 Cohesion: 0.18
 Nodes (20): AIUnavailable, DraftOut, ai_smoke(), compare(), evidence_extract(), log_suggest(), fake_api(), handler() (+12 more)
 
-### Community 5 - "pytest"
-Cohesion: 0.06
-Nodes (29): Budget, BudgetBlocked, cost_usd(), estimate_tokens(), _rates(), worst_case_usd(), test_cost_matches_published_prices(), test_crash_leftover_reservation_becomes_unknown() (+21 more)
+### Community 5 - "Budget"
+Cohesion: 0.32
+Nodes (6): Budget, test_crash_leftover_reservation_becomes_unknown(), test_hard_stop_blocks_new_calls_at_16(), test_reconcile_sets_total_to_console_figure(), test_release_only_frees_never_sent_calls(), test_unknown_outcome_stays_charged_at_reservation()
 
 ### Community 6 - "Database"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (54): ActionIn, AssignIn, BulkEntry, CadenceIn, ChatIn, CheckinIn, CompareIn, ConfirmAllIn (+46 more)
 
 ### Community 7 - "test_workflows.py"
@@ -179,19 +173,19 @@ Nodes (33): Test results, Rules, done_ids(), evidence(), make_action(), setup(),
 
 ### Community 8 - "tests/test_validate_and_ranking.py"
 Cohesion: 0.09
-Nodes (38): Option, rank(), _score(), _banned(), _check_number(), _evidence_quantities(), _has_phrase(), _issue() (+30 more)
+Nodes (39): drafts_list(), Option, rank(), _score(), _banned(), _check_number(), _evidence_quantities(), _has_phrase() (+31 more)
 
 ### Community 9 - "test_launcher.py"
-Cohesion: 0.10
-Nodes (19): make(), settings_in(), test_a_background_start_prints_no_link_and_closes_the_first_one(), test_a_copy_started_before_this_change_says_no_version_and_counts_as_older(), test_a_link_that_is_not_running_is_started_then_opened(), test_a_real_git_pull_runs_the_hook(), test_a_running_link_is_asked_for_a_fresh_link_and_the_browser_opens_it(), test_a_web_page_cannot_use_the_launcher_even_with_the_key() (+11 more)
+Cohesion: 0.06
+Nodes (29): Security, hooks_in(), make(), settings_in(), test_a_background_start_prints_no_link_and_closes_the_first_one(), test_a_copy_started_before_this_change_says_no_version_and_counts_as_older(), test_a_link_that_is_not_running_is_started_then_opened(), test_a_minted_link_works_once_and_expires() (+21 more)
 
 ### Community 10 - "network_imports.py"
-Cohesion: 0.17
-Nodes (21): CompanionTurn, ProposalOut, Examples, seed(), sent(), test_compare_drops_evidence_ids_the_model_invented(), test_compare_request_contains_no_private_canary(), test_draft_citing_withheld_evidence_is_blocked() (+13 more)
+Cohesion: 0.18
+Nodes (19): CompanionTurn, ProposalOut, Examples, seed(), sent(), test_compare_request_contains_no_private_canary(), test_draft_citing_withheld_evidence_is_blocked(), test_draft_request_contains_no_private_canary() (+11 more)
 
 ### Community 11 - "launcher.py"
-Cohesion: 0.14
-Nodes (18): _launcher(), app_path(), applescript_source(), _applescript_string(), ask_for_link(), code_version(), ensure_key(), hook_path() (+10 more)
+Cohesion: 0.13
+Nodes (21): _launcher(), app_path(), applescript_source(), _applescript_string(), ask_for_link(), _base(), code_version(), ensure_key() (+13 more)
 
 ### Community 12 - "AllowlistTransport"
 Cohesion: 0.16
@@ -206,16 +200,20 @@ Cohesion: 0.09
 Nodes (19): Avatar + walkthrough, Clear first clicks, Connection-first continuation — 2026-11-12 (Codex), Connection Studio design implementation — 2026-11-12, Conversation scope fix, Current state (2026-11-13), Daily home / Import separation, Done (+11 more)
 
 ### Community 20 - "rows"
-Cohesion: 0.11
-Nodes (22): actions_list(), drafts_list(), evidence_list(), ideas_list(), imports_list(), items_list(), memory_list(), proposals() (+14 more)
+Cohesion: 0.20
+Nodes (11): _clip(), compare_context(), draft_context(), _eligible(), _evidence_block(), extract_context(), _one_line(), OutwardContext (+3 more)
+
+### Community 21 - "ai.py"
+Cohesion: 0.05
+Nodes (29): first_visit(), no_technical(), phone_and_people(), serve(), shot(), visible_words(), chip(), first_run() (+21 more)
 
 ### Community 22 - "test_connection_coaching.py"
 Cohesion: 0.21
 Nodes (13): generate(), test_confirm_does_not_overwrite_existing_commitment(), test_confirm_is_explicit_and_idempotent(), test_every_opportunity_request_type_uses_pending_plan(), test_existing_person_association_avoids_duplicate(), test_model_cannot_invent_name_or_write_records(), test_new_user_can_get_value_before_adding_people(), test_plan_persistence_export_delete_and_invalid_input() (+5 more)
 
 ### Community 23 - "Database"
-Cohesion: 0.10
-Nodes (41): Gateway, follow_up_candidates(), Database, _ignored(), suggest_log(), active_session(), add_evidence_bulk(), chat_turn() (+33 more)
+Cohesion: 0.11
+Nodes (32): items_list(), person_get(), sample(), today(), Database, person_summary(), add_evidence_bulk(), chat_turn() (+24 more)
 
 ### Community 24 - "create"
 Cohesion: 0.24
@@ -223,7 +221,7 @@ Nodes (10): create(), choose(), history(), messageTools(), practiceTools(), revi
 
 ### Community 25 - ".run"
 Cohesion: 0.08
-Nodes (37): evidence_add(), evidence_edit(), idea_decide(), item_add(), person_next(), starter_import(), confirm(), now() (+29 more)
+Nodes (35): calendar_sync(), checkins_due(), email_start(), email_sync(), now(), _addresses(), answer_checkin(), _candidate() (+27 more)
 
 ### Community 26 - "Link"
 Cohesion: 0.08
@@ -234,12 +232,12 @@ Cohesion: 0.17
 Nodes (11): Important: build a skill, not a Gem, Links to recheck, Setting up the Link coach in Gemini, Sharing with testers, Steps, Test it before sharing (10 minutes), What this prototype can and can't test, What to measure with testers (+3 more)
 
 ### Community 28 - "test_people.py"
-Cohesion: 0.21
-Nodes (12): log(), person(), test_chat_switch_does_not_reuse_other_person_history(), test_demo_never_opens_personal_database(), test_export_and_delete(), test_imported_log_cannot_create_memory(), test_minimal_person_and_unassigned_capture(), test_retention_is_explicit() (+4 more)
+Cohesion: 0.07
+Nodes (25): make_old(), shape(), test_a_database_from_a_newer_link_is_refused_and_left_untouched(), test_a_failed_upgrade_leaves_the_database_exactly_as_it_was(), test_a_version_six_database_ends_up_with_the_same_tables_and_columns_as_a_fresh_one(), test_opening_an_upgraded_database_again_changes_nothing(), test_versions_six_and_eight_upgrade_to_nine_like_a_fresh_database(), version() (+17 more)
 
 ### Community 29 - "cli.py"
-Cohesion: 0.07
-Nodes (29): Career Companion: decision record, D28 — Connection-first workflow (2026-11-12), D30 — Connection Studio desktop design (2026-11-12), D31 — Link avatar and optional interactive guide, D32 — Everyday usability and motion, D33 — Advice is not an evidence audit, D34 — Reviewable networking snapshots, D35 — Imagery that supports connection workflows (+21 more)
+Cohesion: 0.06
+Nodes (30): Career Companion: decision record, D28 — Connection-first workflow (2026-11-12), D30 — Connection Studio desktop design (2026-11-12), D31 — Link avatar and optional interactive guide, D32 — Everyday usability and motion, D33 — Advice is not an evidence audit, D34 — Reviewable networking snapshots, D35 — Imagery that supports connection workflows (+22 more)
 
 ### Community 30 - "test_checkins.py"
 Cohesion: 0.34
@@ -266,16 +264,16 @@ Cohesion: 0.14
 Nodes (12): _folder_id(), FolderSecrets, Secrets, test_a_refused_refresh_removes_the_saved_sign_in_and_shows_a_safe_message(), test_export_includes_candidates_but_never_a_token(), test_without_a_provider_the_page_is_told_it_is_unavailable(), test_a_tester_disconnecting_cancels_only_their_own_sign_in(), test_the_app_gives_each_data_folder_its_own_entries() (+4 more)
 
 ### Community 36 - "nudges.py"
-Cohesion: 0.16
-Nodes (18): nudges_info(), nudges_pause(), nudges_resume(), nudges_save(), due_keys(), _eligible(), get_settings(), get_state() (+10 more)
+Cohesion: 0.12
+Nodes (21): nudges_info(), nudges_pause(), nudges_resume(), nudges_save(), build_notifier(), due_keys(), _eligible(), get_settings() (+13 more)
 
 ### Community 37 - "Connection Studio design pass"
 Cohesion: 0.18
 Nodes (10): Avatar and guide update, Connection Studio design pass, Conversation scope update, Desktop workflow validation, First-click usability correction, First live call (2026-12-05), How Link works, progress tracker and walkthrough (D55, 2026-11-19), Networking sources and imagery (+2 more)
 
-### Community 38 - "encounters.py"
-Cohesion: 0.20
-Nodes (13): calendar_sync(), checkins_due(), detect(), due_checkins(), _ended(), guess_name(), _keyword(), mark_connected() (+5 more)
+### Community 38 - "insert"
+Cohesion: 0.13
+Nodes (23): idea_decide(), item_add(), restore_next_action(), attach_posting(), decide_proposal(), _evidence_map(), generate_draft(), _note_draft_saved() (+15 more)
 
 ### Community 39 - "Coaching playbook"
 Cohesion: 0.29
@@ -305,6 +303,10 @@ Nodes (5): Honest privacy wording (say this if asked, or at the start if the stu
 Cohesion: 0.14
 Nodes (16): test_starting_from_someone_you_email_keeps_that_suggestion(), Mail, make(), msg(), synced(), test_a_bad_decision_is_refused_and_decisions_are_final(), test_a_version_seven_database_gains_the_email_table(), test_delete_everything_also_cancels_the_email_sign_in() (+8 more)
 
+### Community 46 - "budget.py"
+Cohesion: 0.18
+Nodes (6): BudgetBlocked, estimate_tokens(), _rates(), worst_case_usd(), test_reservation_counts_before_settlement(), test_unknown_model_is_refused()
+
 ### Community 47 - "Examples"
 Cohesion: 0.40
 Nodes (4): Example 1: starting from zero, Example 2: following up and keeping a promise, Example 3: a student who froze, Examples
@@ -318,12 +320,12 @@ Cohesion: 0.15
 Nodes (31): ago(), ids(), person(), reminder(), talked(), test_a_cadence_change_is_logged_without_names(), test_a_conversation_moves_the_clock(), test_a_future_reminder_and_a_done_reminder_do_not_count() (+23 more)
 
 ### Community 50 - "db.py"
-Cohesion: 0.09
-Nodes (11): D59 — The Maintain workflow, step 2: Due Today, the cadence control and the switch on Today (2026-12-05), D60 — The Maintain workflow, step 3: the assistant knows the screen and the workflow (2026-12-05), cadence_prompt(), due_on(), due_today(), _check_source(), _clean(), save_connection() (+3 more)
+Cohesion: 0.10
+Nodes (11): D59 — The Maintain workflow, step 2: Due Today, the cadence control and the switch on Today (2026-12-05), D60 — The Maintain workflow, step 3: the assistant knows the screen and the workflow (2026-12-05), connection_follow_ups(), follow_up_candidates(), matches(), pending(), cadence_prompt(), due_on() (+3 more)
 
 ### Community 51 - "test_screen_state.py"
-Cohesion: 0.18
-Nodes (18): pinned(), chat(), db(), due_person(), pinned(), screen_block(), test_an_instruction_in_a_name_stays_inside_the_fence(), test_at_most_ten_people_and_the_rest_are_counted() (+10 more)
+Cohesion: 0.16
+Nodes (20): pinned(), chat(), db(), due_person(), pinned(), screen_block(), test_a_maintain_turn_still_saves_nothing_by_itself(), test_an_instruction_in_a_name_stays_inside_the_fence() (+12 more)
 
 ### Community 52 - "test_a_refused_all_folders_list_falls_back_to_the_inbox_and_a_403_says_why"
 Cohesion: 0.33
@@ -338,48 +340,44 @@ Cohesion: 0.33
 Nodes (5): Do not, Exceptions, How to run them, Purpose, Testing standard
 
 ### Community 55 - "WebConfig"
-Cohesion: 0.12
-Nodes (5): load_google_client_file(), GoogleLogin, LoginError, WebConfig, test_settings_come_from_the_environment_and_a_web_client_file()
+Cohesion: 0.15
+Nodes (4): email_mac(), GoogleLogin, LoginError, normalize_email()
 
 ### Community 56 - "ai.py"
-Cohesion: 0.14
-Nodes (13): AIRequest, Claim, CompareOut, EvidenceCandidate, ExtractOut, MetricOut, MockAI, QuickLogOut (+5 more)
+Cohesion: 0.10
+Nodes (15): AIClient, AIRequest, AIResult, Claim, CompareOut, EvidenceCandidate, ExtractOut, LiveAI (+7 more)
 
 ### Community 57 - "create"
 Cohesion: 0.09
 Nodes (43): create(), agent(), checkMark(), chips(), done(), flash(), metStep(), nav() (+35 more)
 
 ### Community 58 - "json"
-Cohesion: 0.09
-Nodes (35): import_connections(), imported_person_source(), preview_calendar(), preview_connections(), preview_messages(), calendar_preview(), confirm_connections(), confirm_messages() (+27 more)
+Cohesion: 0.19
+Nodes (17): connections(), messages(), post(), test_bad_connections_rejected_without_records(), test_calendar_preview_has_no_attendance_or_external_effects(), test_connection_commit_is_atomic_and_foreign_origin_blocked(), test_connections_preview_does_not_commit_or_keep_emails(), test_import_metadata_exported_and_wiped() (+9 more)
 
 ### Community 60 - "json"
-Cohesion: 0.14
-Nodes (17): email_sync(), person_get(), list_plans(), _addresses(), matches(), pending(), _remember_address(), aggregate() (+9 more)
+Cohesion: 0.12
+Nodes (22): import_connections(), person_next(), preview_calendar(), preview_connections(), preview_messages(), _contact(), dismiss(), calendar_preview() (+14 more)
 
 ### Community 61 - "nudge_agent.py"
-Cohesion: 0.30
-Nodes (7): _nudge(), spawn_background(), install(), is_installed(), plist_bytes(), plist_path(), uninstall()
-
-### Community 62 - "check_walkthrough_browser.py"
-Cohesion: 0.41
-Nodes (9): counts(), laptop(), next_step(), phone(), ready(), serve(), shot(), step_no() (+1 more)
+Cohesion: 0.27
+Nodes (8): _nudge(), open_in_browser(), spawn_background(), install(), is_installed(), plist_bytes(), plist_path(), uninstall()
 
 ### Community 63 - "Database"
-Cohesion: 0.17
-Nodes (18): person_clear(), assign_log(), clear_next_action(), complete_next_action(), create_log(), _entry(), get_log(), _iso() (+10 more)
+Cohesion: 0.12
+Nodes (27): person_clear(), _check_source(), _clean(), save_connection(), assign_log(), clear_next_action(), complete_next_action(), create_log() (+19 more)
 
-### Community 64 - "check_web_browser.py"
-Cohesion: 0.20
-Nodes (5): google(), no_mac_words(), sign_in(), through_google(), _b64url()
+### Community 64 - "launcher_key_ok"
+Cohesion: 0.40
+Nodes (5): launcher_key_ok(), launcher_quit(), launcher_token(), quit_link(), stop_soon()
 
-### Community 65 - "conftest.py"
+### Community 65 - "pytest"
 Cohesion: 0.15
-Nodes (8): graphify, Testing, graphify, Testing, anon(), app(), client(), mock_ai()
+Nodes (9): anon(), app(), client(), test_refuses_to_bind_anything_but_loopback(), _signed_in(), test_bootstrap_tells_the_page_which_version_to_show(), test_the_cli_rejects_an_unknown_mode(), test_ui_mode_must_be_user_or_dev() (+1 more)
 
-### Community 66 - "check_companion_browser.py"
-Cohesion: 0.23
-Nodes (8): first_visit(), no_technical(), phone_and_people(), serve(), shot(), visible_words(), run(), Pool
+### Community 66 - "web.py"
+Cohesion: 0.10
+Nodes (4): _derive(), Limiter, Pool, WipeIn
 
 ### Community 68 - "test_calendar_connect.py"
 Cohesion: 0.23
@@ -395,111 +393,95 @@ Nodes (8): stages(), test_a_drafted_message_counts_as_reaching_out(), test_a_per
 
 ### Community 71 - "Settings"
 Cohesion: 0.13
-Nodes (17): ai_readiness(), prices_are_fresh(), _delete_key(), main(), _run(), _set_key(), _status(), _tip_if_client_file_is_open() (+9 more)
+Nodes (18): ai_readiness(), prices_are_fresh(), _delete_key(), _launch(), main(), _quit(), _run(), _set_key() (+10 more)
 
 ### Community 73 - "calendar_provider"
-Cohesion: 0.27
-Nodes (10): calendar_callback(), calendar_disconnect(), calendar_provider(), calendar_start(), cancel_sign_ins(), email_disconnect(), email_start(), mail_provider() (+2 more)
+Cohesion: 0.19
+Nodes (13): calendar_callback(), calendar_disconnect(), calendar_info(), calendar_provider(), calendar_start(), calendar_status(), cancel_sign_ins(), email_disconnect() (+5 more)
+
+### Community 74 - "check_evidence"
+Cohesion: 0.50
+Nodes (4): evidence_add(), evidence_edit(), starter_import(), check_evidence()
 
 ### Community 75 - "Plan: the Maintain workflow (follow-up cadence, Due Today, screen-aware assistant)"
-Cohesion: 0.25
-Nodes (7): Constraints, Decisions taken in review, Goal, Out of scope, Plan: the Maintain workflow (follow-up cadence, Due Today, screen-aware assistant), Step 2: cadence and Due Today on Today (built, D59), Step 3: a screen-aware assistant (built, D60)
-
-### Community 76 - "Security"
-Cohesion: 0.24
-Nodes (5): Security, test_a_minted_link_works_once_and_expires(), test_guessing_a_minted_link_counts_toward_the_lockout(), test_reusing_the_first_link_is_still_refused_without_counting_as_a_guess(), test_the_first_link_and_minted_links_are_separate_and_the_first_can_be_closed()
-
-### Community 77 - "test_db_upgrade.py"
-Cohesion: 0.29
-Nodes (8): make_old(), shape(), test_a_database_from_a_newer_link_is_refused_and_left_untouched(), test_a_failed_upgrade_leaves_the_database_exactly_as_it_was(), test_a_version_six_database_ends_up_with_the_same_tables_and_columns_as_a_fresh_one(), test_opening_an_upgraded_database_again_changes_nothing(), test_versions_six_and_eight_upgrade_to_nine_like_a_fresh_database(), version()
+Cohesion: 0.12
+Nodes (13): graphify, Testing, graphify, Testing, Constraints, Decisions taken in review, Goal, Out of scope (+5 more)
 
 ### Community 78 - "Settings"
-Cohesion: 0.21
-Nodes (12): build_client(), _launch(), _quit(), Settings, _base(), launch(), quit_running(), test_default_mode_is_mock() (+4 more)
+Cohesion: 0.19
+Nodes (9): build_client(), default_data_dir(), load_google_client_file(), Settings, test_default_mode_is_mock(), test_live_mode_with_stale_prices_stays_off(), test_live_mode_without_key_stays_off(), test_google_client_settings_come_from_the_environment() (+1 more)
 
 ### Community 80 - "delete"
 Cohesion: 0.20
 Nodes (11): action_delete(), connection_plan_delete(), draft_delete(), evidence_delete(), import_delete(), item_delete(), log_delete(), memory_delete() (+3 more)
 
 ### Community 83 - "local_today"
-Cohesion: 0.24
-Nodes (13): connection_confirm(), guide_save(), import_messages(), log_add(), log_edit(), outcome_add(), person_cadence(), person_complete() (+5 more)
+Cohesion: 0.26
+Nodes (12): chat(), connection_confirm(), guide_save(), import_messages(), log_add(), log_edit(), outcome_add(), person_cadence() (+4 more)
 
 ### Community 85 - "security.py"
-Cohesion: 0.24
+Cohesion: 0.28
 Nodes (3): _deny(), make_guard(), guard()
 
 ### Community 86 - "test_security.py"
-Cohesion: 0.08
-Nodes (4): test_dns_rebinding_host_header_is_rejected(), test_form_posts_are_rejected(), test_refuses_to_bind_anything_but_loopback(), test_the_database_layer_refuses_unknown_tables_and_odd_column_names()
+Cohesion: 0.09
+Nodes (3): test_dns_rebinding_host_header_is_rejected(), test_form_posts_are_rejected(), test_the_database_layer_refuses_unknown_tables_and_odd_column_names()
 
 ### Community 87 - "journey"
-Cohesion: 0.14
-Nodes (11): bootstrap(), calendar_info(), calendar_status(), csrf_of(), email_info(), index(), journey(), journey_oriented() (+3 more)
-
-### Community 88 - "build_notifier"
-Cohesion: 0.33
-Nodes (3): build_notifier(), MacNotifier, UnsupportedNotifier
+Cohesion: 0.25
+Nodes (6): bootstrap(), csrf_of(), index(), journey(), journey_oriented(), journey()
 
 ### Community 89 - "Plain-language backlog (from the D53 audit, 2026-11-19)"
 Cohesion: 0.40
 Nodes (4): Hide in the user version (18), Plain-language backlog (from the D53 audit, 2026-11-19), Rewrite in plain words (39), Show only when relevant (1)
 
-### Community 90 - "Usage"
-Cohesion: 0.16
-Nodes (6): Verified platform facts (official docs, checked 2026-11-10), AIClient, AIResult, LiveAI, Profile, Usage
+### Community 90 - "test_budget.py"
+Cohesion: 0.26
+Nodes (8): cost_usd(), Usage, test_cost_matches_published_prices(), test_day_and_session_caps(), test_haiku_long_prompt_is_five_times_dearer(), test_oversized_input_is_refused(), test_reserve_settle_reduces_to_actual(), test_worst_case_is_never_below_actual()
 
 ### Community 91 - "pytest"
 Cohesion: 0.06
 Nodes (34): concurrency, cancel-in-progress, group, COMPANION_AI_MODE, os, python, jobs, pytest (+26 more)
 
 ### Community 93 - "coaching.py"
-Cohesion: 0.24
-Nodes (10): connection_plan(), connection_practice(), ConfirmInput, _decode(), generate(), get_plan(), Input, PlanInput (+2 more)
-
-### Community 94 - "check_guide_browser.py"
-Cohesion: 0.30
-Nodes (7): chip(), first_run(), from_the_calendar(), primary(), question(), serve(), shot()
+Cohesion: 0.12
+Nodes (21): Gateway, connection_plan(), connection_practice(), confirm(), ConfirmInput, ConnectionPlan, _decode(), generate() (+13 more)
 
 ### Community 95 - "Web Interface Guidelines"
 Cohesion: 0.40
 Nodes (4): Guidelines Source, How It Works, Usage, Web Interface Guidelines
-
-### Community 96 - "hooks_in"
-Cohesion: 0.40
-Nodes (4): hooks_in(), test_a_shared_hooks_folder_outside_the_checkout_is_never_used(), test_installing_adds_a_pull_hook_that_opens_link_with_the_same_settings(), test_someone_elses_pull_hook_is_never_replaced_or_removed()
 
 ### Community 98 - "connectors.py"
 Cohesion: 0.21
 Nodes (3): GoogleCalendar, normalize_google(), _when()
 
 ### Community 101 - "create_web_app"
-Cohesion: 0.07
-Nodes (22): create_web_app(), client_key(), delete_account(), email_mac(), finish(), finish_signin(), guard(), lifespan() (+14 more)
+Cohesion: 0.14
+Nodes (17): create_web_app(), client_key(), delete_account(), finish(), finish_signin(), guard(), lifespan(), personal_copy() (+9 more)
 
 ### Community 104 - "NewerDatabaseError"
-Cohesion: 0.18
-Nodes (4): D57 — Database upgrades run as one transaction, and a newer database is refused (2026-12-05), D58 — The Maintain workflow, step 1: a cadence per person and the Workflow setting (2026-12-05), Step 1: data and setting (built, D58), NewerDatabaseError
+Cohesion: 0.20
+Nodes (3): D57 — Database upgrades run as one transaction, and a newer database is refused (2026-12-05), D58 — The Maintain workflow, step 1: a cadence per person and the Workflow setting (2026-12-05), NewerDatabaseError
 
 ## Knowledge Gaps
 - **2 isolated node(s):** `career-companion`, `npx`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 604 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 605 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `create_app()` connect `create_app` to `need`, `test_ai_gateway.py`, `pytest`, `Database`, `test_workflows.py`, `tests/test_validate_and_ranking.py`, `test_launcher.py`, `launcher.py`, `rows`, `config.py`, `Database`, `.run`, `test_nudges.py`, `Secrets`, `nudges.py`, `encounters.py`, `test_mail.py`, `db.py`, `test_calendar_connect.py`, `json`, `connection_plans`, `json`, `KeyringSecrets`, `check_walkthrough_browser.py`, `Database`, `conftest.py`, `check_companion_browser.py`, `Settings`, `calendar_provider`, `Security`, `Settings`, `delete`, `local_today`, `security.py`, `journey`, `build_notifier`, `Usage`, `default_data_dir`, `coaching.py`, `check_guide_browser.py`, `create_web_app`, `OAuthFlows`?**
-  _High betweenness centrality (0.154) - this node is a cross-community bridge._
+- **Why does `Career Companion: decision record` connect `cli.py` to `NewerDatabaseError`, `db.py`, `connection_plans`, `KeyringSecrets`?**
+  _High betweenness centrality (0.141) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `create_app()` (e.g. with `cancel_sign_ins()` and `.db_path()`) actually correct?**
   _`create_app()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `career-companion`, `npx` to the rest of the system?**
   _2 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `need` be split into smaller, more focused modules?**
-  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Why does `Career Companion: decision record` connect `cli.py` to `NewerDatabaseError`, `db.py`, `Usage`, `connection_plans`, `KeyringSecrets`?**
-  _High betweenness centrality (0.139) - this node is a cross-community bridge._
+  _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
+- **Why does `create_app()` connect `create_app` to `need`, `test_ai_gateway.py`, `Budget`, `Database`, `test_workflows.py`, `tests/test_validate_and_ranking.py`, `test_launcher.py`, `launcher.py`, `ai.py`, `Database`, `.run`, `test_people.py`, `test_nudges.py`, `Secrets`, `nudges.py`, `insert`, `test_mail.py`, `db.py`, `test_calendar_connect.py`, `ai.py`, `connection_plans`, `json`, `KeyringSecrets`, `Database`, `launcher_key_ok`, `pytest`, `web.py`, `Settings`, `calendar_provider`, `check_evidence`, `Settings`, `delete`, `local_today`, `security.py`, `journey`, `coaching.py`, `OAuthFlows`?**
+  _High betweenness centrality (0.128) - this node is a cross-community bridge._
 - **Are the 76 inferred relationships involving `Database` (e.g. with `Gateway` and `Budget`) actually correct?**
   _`Database` has 76 INFERRED edges - model-reasoned connections that need verification._
 - **Should `test_web.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.08176100628930817 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07792207792207792 - nodes in this community are weakly interconnected._

@@ -239,3 +239,15 @@ def test_screen_state_unit_guided_and_maintain():
     out = context.screen_state("maintain", None, due, selected_item_id=1)
     assert "view: unknown" in out
     assert "- id=1 | name=Ada | category=none | last_conversation_date=2026-10-01 | follow_up_every_days=14 | selected" in out
+
+
+def test_guided_never_runs_the_due_today_query(client, db, mock_ai, monkeypatch):
+    from companion import followups
+
+    def refuse(*args, **kwargs):
+        raise AssertionError("Guided ran the Due Today query")
+
+    due_person(db, "Ada Example")
+    monkeypatch.setattr(followups, "due_today", refuse)
+    chat(client, view="today")
+    assert client.get("/api/today").status_code == 200
