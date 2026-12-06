@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from datetime import date, timedelta
 
-from . import store
+from . import followups, store
 from .ai import AIUnavailable, Gateway, QuickLogOut
 from .context import wrap_untrusted
 from .db import Database
@@ -109,7 +109,14 @@ def _summary(db: Database, item: dict) -> dict:
         "last_interaction": None if not last else {
             k: last.get(k) for k in ("type", "source", "original_label", "when_kind", "occurred_on", "when_text", "logged_on")},
         "next_action": next_action(db, item["id"]), "entries": len(entries),
+        "follow_up_every_days": item["follow_up_every_days"], "cadence_set_at": item["cadence_set_at"],
+        "follow_up_due_on": _iso(followups.due_on(item["follow_up_every_days"], item["cadence_set_at"],
+                                                  last["sort_date"] if last else None)),
     }
+
+
+def _iso(d: date | None) -> str | None:
+    return d.isoformat() if d else None
 
 
 def list_people(db: Database) -> list[dict]:
@@ -140,6 +147,22 @@ def save_person(db: Database, item_id: int | None, fields: dict) -> dict:
         get_person(db, item_id)
         item = store.update(db, "items", item_id, **data)
     return person_detail(db, item["id"])
+
+
+def set_cadence(db: Database, item_id: int, every_days: int | None, today: date) -> dict:
+    """Set how often to check in. The clock starts only when a cadence is first turned on; changing 30 to 14 days
+    keeps counting from the same point, and turning it off clears both columns."""
+    if every_days is not None and every_days not in followups.CADENCES:
+        raise store.RuleError("Choose every 14, 30 or 60 days, or none.")
+    item = get_person(db, item_id)
+    if every_days is None:
+        store.update(db, "items", item_id, follow_up_every_days=None, cadence_set_at=None)
+    elif item["follow_up_every_days"] is None:
+        store.update(db, "items", item_id, follow_up_every_days=every_days, cadence_set_at=today.isoformat())
+    else:
+        store.update(db, "items", item_id, follow_up_every_days=every_days)
+    db.log("cadence", f"id={item_id} every={every_days or 'none'}")
+    return person_detail(db, item_id)
 
 
 def set_next_action(db: Database, item_id: int, title: str, remind_on: str | None) -> dict:

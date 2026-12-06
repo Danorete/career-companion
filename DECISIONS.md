@@ -596,3 +596,77 @@ Next, recorded here so it isn't lost (Workflow: Guided / Maintain):
 - The Guided / Maintain switch also appears as a small toggle or link on Today, not only in Settings.
 - In Maintain, when a Due Today person is selected or discussed, the live assistant offers a short check-in message
   draft for that person, for the user to review and send themselves.
+
+## D58 — The Maintain workflow, step 1: a cadence per person and the Workflow setting (2026-12-05)
+Status: step 1 built and tested (`tests/test_db_upgrade.py`, `tests/test_workflow.py`). Steps 2 and 3 are planned in
+`docs/plans/2026-12-05-maintain-workflow.md`.
+
+- **Database version 9.** `items.follow_up_every_days` (null, or 14, 30 or 60 days, enforced by a `CHECK`) and
+  `items.cadence_set_at` (the local date it was turned on; D59). Added in `Database._migrate()`, inside the D57 transaction. Existing people get
+  no cadence. The due date is never stored.
+- **Workflow: Guided or Maintain.** Stored in the `kv` table under `workflow`, so each database (each person on the
+  web) has its own and a switch needs no restart. A missing or unknown value reads as Guided. `GET /api/bootstrap`
+  carries it, and `PUT /api/settings/workflow` changes it and refuses anything else. It is separate from the
+  user/developer version (D42).
+- **Upgrade tests.** `tests/fixtures/schema_v8.sql` is the schema version 8 (main at `045127b`) creates. Version 6
+  and version 8 files both upgrade to 9, match a fresh database and keep their rows.
+- Not yet visible: no screen shows the cadence or the Workflow switch. That is step 2.
+
+## D59 — The Maintain workflow, step 2: Due Today, the cadence control and the switch on Today (2026-12-05)
+Status: built and tested (`tests/test_due_today.py`). Checked in a real browser at 1200 and 390 px wide with
+invented people: no JavaScript errors, no sideways scrolling. Step 3, the screen-aware assistant, is D60.
+
+- **The date math** (`followups.due_on`). Due = the later of the last conversation and `cadence_set_at`, plus the
+  cadence. "Last conversation" is the newest timeline date (`interactions.sort_date`, or an older outcome's
+  `occurred_on`). That is the date the timeline itself sorts by: the exact date, a rough one for "last week", or
+  the day it was logged when the user didn't know. A log dated today takes the person off the list. Email dates
+  (D48) don't count; they show who wrote, not that you talked.
+- **`cadence_set_at` is a local date, not a UTC time.** It is compared with timeline dates, which are local dates.
+  Mixing the two would move someone's due day near midnight.
+- **The clock.** Turning a cadence on records today. Changing it (30 to 14 days) keeps the old start, so it
+  respects the last conversation and can make someone due at once. That is intended. Turning it off clears both
+  columns. Editing the person never touches it.
+- **Due Today** (`followups.due_today`). Real people only: never paused, never practice data. A person due by
+  cadence, by a reminder due today or earlier, or both, appears once with every reason, most overdue first. A
+  reminder shown there is left out of the plain reminder list. A paused person's reminder still shows in that list.
+- **The empty state.** When nobody is due, Today offers up to 5 people with no cadence: most recently talked to
+  first, then the most recently added. Each has a one-tap 14d / 30d / 60d choice. With nobody to suggest, it says
+  everyone is up to date. With nobody in Link, it offers to add someone.
+- **On screen.**
+  - Today and Settings both have the Guided / Maintain switch, each option with a one-line description.
+  - In Maintain, Today drops the progress tracker (D55), the getting-started card and the single next-step card.
+    Due Today takes their place; to-dos and reminders wait under "More for today".
+  - A person's Overview has a None / 14d / 30d / 60d control with the next check-in date.
+  - Styles use the studio's earth-tone tokens only, so the dark theme follows.
+- **API.** `GET /api/today` adds `workflow`, `due_today` (null in Guided) and `cadence_prompt`. People carry
+  `follow_up_every_days`, `cadence_set_at` and `follow_up_due_on`. `PUT /api/people/{id}/cadence` takes
+  `{"every_days": 14 | 30 | 60 | null}`.
+- Known limit, not fixed here: `local_today()` uses one timezone per running copy (see the plan).
+
+## D60 — The Maintain workflow, step 3: the assistant knows the screen and the workflow (2026-12-05)
+Status: built and tested (`tests/test_screen_state.py`).
+
+- **The browser names a page, nothing more.** `POST /api/chat` takes an optional `view`, one of the hash router's
+  pages (`context.SCREEN_VIEWS`, kept equal to `RENDERERS` in `app.js` by a test). Any other value, and any
+  contact list, screen text or workflow sent by the browser, is refused with 422.
+- **The server builds the screen state** (`context.screen_state`): the page, the Workflow read from the database,
+  and in Maintain the Due Today list from `followups.due_today`, the same query Today uses.
+  - At most 10 people, each with only id, name, category, last conversation date and cadence. No private notes,
+    no shareable context, no organisation. A selected person who is due is marked `selected`; their notes still
+    come only from the existing planning context, so nothing is sent twice.
+  - People are dropped whole, never cut mid-line, so the fenced block stays within 1,500 characters. The rest are
+    counted ("5 more not shown").
+  - Names are flattened to one line with no field separators, then fenced with
+    `wrap_untrusted("screen_state", ..., 1500)`, so a name can't close the fence or fake another person.
+  - Guided with no page named adds no block at all.
+- **Maintain changes the system prompt** (`context.MAINTAIN_GUIDANCE`), decided on the server from the stored
+  Workflow, never from the screen state. Short, practical replies about logging, cadences and check-ins. No beginner
+  walkthroughs unless the user asks for outreach coaching. A check-in draft only when the user asks to reach out,
+  asks what to say or starts a check-in with someone due; none when they are only logging a finished conversation.
+  Guided keeps today's prompt unchanged.
+- **Nothing is saved without a click.** The assistant still cannot save a log, a cadence or a reminder. Logs go
+  through Quick Log, cadences through the person's cadence control, and a suggested reminder waits as a proposal.
+- **A judgment call: the screen state does not block proposals.** D4 blocks proposals in a turn that read pasted
+  material. The screen state holds only names the user saved, and names already reach untainted turns through the
+  app's recommendations. Blocking it would end reminder suggestions on Today whenever someone is due.
+

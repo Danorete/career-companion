@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from companion import encounters, people
-from companion.db import Database
+from companion.db import SCHEMA_VERSION, Database
 
 from .test_calendar_connect import Provider, event, maya, signed_in
 
@@ -144,5 +144,5 @@ def test_a_version_six_database_gains_the_check_in_columns_and_keeps_its_rows(tm
     db = Database(path)
     row = db.one("SELECT * FROM encounter_candidates")
     assert (row["name"], row["checkin_state"], row["checkin_at"], row["interaction_id"]) == ("Old Row", "open", None, None)
-    assert db.one("PRAGMA user_version")["user_version"] == 8
+    assert db.one("PRAGMA user_version")["user_version"] == SCHEMA_VERSION
     db.close()

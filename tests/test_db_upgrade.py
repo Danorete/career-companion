@@ -8,7 +8,9 @@ import pytest
 from companion import cli
 from companion.db import SCHEMA_VERSION, Database, NewerDatabaseError
 
-V6 = Path(__file__).parent / "fixtures" / "schema_v6.sql"
+FIXTURES = Path(__file__).parent / "fixtures"
+V6 = FIXTURES / "schema_v6.sql"
+V8 = FIXTURES / "schema_v8.sql"
 
 
 def shape(path: Path) -> dict[str, set[str]]:
@@ -27,9 +29,9 @@ def version(path: Path) -> int:
         con.close()
 
 
-def make_v6(path: Path) -> Path:
+def make_old(path: Path, schema: Path = V6) -> Path:
     con = sqlite3.connect(path)
-    con.executescript(V6.read_text())
+    con.executescript(schema.read_text())
     con.execute("INSERT INTO items(kind,title,created_at,updated_at) VALUES('person','Sample Person','2026-01-01','2026-01-01')")
     con.commit()
     con.close()
@@ -38,7 +40,7 @@ def make_v6(path: Path) -> Path:
 
 def test_a_version_six_database_ends_up_with_the_same_tables_and_columns_as_a_fresh_one(tmp_path):
     Database(tmp_path / "fresh.sqlite3").close()
-    old = make_v6(tmp_path / "old.sqlite3")
+    old = make_old(tmp_path / "old.sqlite3")
     assert version(old) == 6
     Database(old).close()
     assert shape(old) == shape(tmp_path / "fresh.sqlite3")
@@ -46,13 +48,13 @@ def test_a_version_six_database_ends_up_with_the_same_tables_and_columns_as_a_fr
 
 
 def test_the_upgrade_keeps_existing_rows(tmp_path):
-    db = Database(make_v6(tmp_path / "old.sqlite3"))
+    db = Database(make_old(tmp_path / "old.sqlite3"))
     assert db.one("SELECT title FROM items")["title"] == "Sample Person"
     db.close()
 
 
 def test_a_failed_upgrade_leaves_the_database_exactly_as_it_was(tmp_path, monkeypatch):
-    old = make_v6(tmp_path / "old.sqlite3")
+    old = make_old(tmp_path / "old.sqlite3")
     before = shape(old)
 
     def half_then_fail(self):
@@ -94,3 +96,38 @@ def test_the_command_line_says_why_it_cant_start_instead_of_a_traceback(tmp_path
     assert cli.main(["nudge", "--dry-run"]) == 2
     out = capsys.readouterr().out
     assert out.startswith("Can't start: Your Link data was saved by a newer version of Link")
+
+
+@pytest.mark.parametrize("schema, was", [(V6, 6), (V8, 8)], ids=["from-6", "from-8"])
+def test_versions_six_and_eight_upgrade_to_nine_like_a_fresh_database(tmp_path, schema, was):
+    assert SCHEMA_VERSION == 9
+    Database(tmp_path / "fresh.sqlite3").close()
+    old = make_old(tmp_path / "old.sqlite3", schema)
+    assert version(old) == was
+    assert "follow_up_every_days" not in shape(old)["items"]
+    db = Database(old)
+    person = db.one("SELECT title, follow_up_every_days, cadence_set_at FROM items")
+    db.close()
+    assert shape(old) == shape(tmp_path / "fresh.sqlite3")
+    assert version(old) == 9
+    assert person == {"title": "Sample Person", "follow_up_every_days": None, "cadence_set_at": None}
+
+
+def test_opening_an_upgraded_database_again_changes_nothing(tmp_path):
+    old = make_old(tmp_path / "old.sqlite3", V8)
+    Database(old).close()
+    after_first = shape(old)
+    Database(old).close()
+    assert shape(old) == after_first and version(old) == 9
+
+
+def test_the_cadence_only_accepts_14_30_or_60_days(tmp_path):
+    db = Database(tmp_path / "fresh.sqlite3")
+    db.run("INSERT INTO items(kind,title,created_at,updated_at) VALUES('person','Sample Person','2026-01-01','2026-01-01')")
+    pid = db.one("SELECT id FROM items")["id"]
+    for days in (14, 30, 60, None):
+        db.run("UPDATE items SET follow_up_every_days=? WHERE id=?", (days, pid))
+    for days in (0, 7, 90, -14):
+        with pytest.raises(sqlite3.IntegrityError):
+            db.run("UPDATE items SET follow_up_every_days=? WHERE id=?", (days, pid))
+    db.close()

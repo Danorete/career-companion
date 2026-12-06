@@ -812,3 +812,46 @@ body:has(#mobile-more:not(.hidden)) #dock-pill, body:has(#mobile-more:not(.hidde
   .tour-shield, .tour-spot, .tour-cursor { transition:none; }
   .tour-card.is-typing .tour-text-live::after { animation:none; }
 }
+
+/* ---- Workflow: Guided or Maintain (D59). Earth-tone tokens only, so light and dark both follow the studio palette. ---- */
+.workflow-switch { display:grid; grid-template-columns:1fr 1fr; gap:8px; max-width:620px; }
+.workflow-switch.compact { margin:4px 0 18px; }
+.workflow-option { display:flex; flex-direction:column; gap:3px; min-height:44px; padding:10px 14px; border:1px solid var(--line); border-radius:8px;
+  background:transparent; color:var(--ink-2); text-align:left; font:12px var(--body); cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease; }
+.workflow-option strong { font-size:13px; font-weight:600; color:var(--ink); }
+.workflow-option .workflow-text { color:var(--muted); line-height:1.4; }
+.workflow-option:hover { background:var(--well); }
+.workflow-option[aria-checked="true"] { background:var(--studio-paper); border-color:var(--accent); box-shadow:inset 3px 0 0 var(--accent); }
+.workflow-option:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.workflow-switch.compact .workflow-option { padding:8px 12px; }
+.due-today { margin:8px 0 20px; }
+.due-today.is-empty { padding:20px; background:var(--studio-paper); border:1px solid var(--line); border-left:2px solid var(--studio-ochre); }
+.due-today.is-empty h2 { font:400 22px var(--display); margin:0 0 6px; }
+.due-list { list-style:none; margin:12px 0 0; padding:0; }
+.due-row { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 300px; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--line); }
+.due-row > .row { justify-content:flex-end; }
+.due-row:last-child { border-bottom:0; }
+.due-name { display:flex; flex-direction:column; gap:2px; min-width:0; border:0; padding:0; background:transparent; color:var(--ink); text-align:left; font:inherit; }
+button.due-name { cursor:pointer; }
+button.due-name:hover strong { text-decoration:underline; text-underline-offset:3px; }
+.due-name strong { font-size:14px; font-weight:600; }
+.due-why { display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+.due-row.is-prompt { grid-template-columns:minmax(0,1fr) auto; }
+.cadence-quick { display:inline-flex; align-items:center; gap:10px; justify-self:end; }
+.cadence-control { display:flex; flex-direction:column; gap:8px; }
+.cadence-picker { display:inline-flex; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden; width:max-content; }
+.cadence-option { min-width:56px; min-height:40px; padding:6px 12px; border:0; border-right:1px solid var(--line); background:transparent;
+  color:var(--ink-2); font:12px var(--body); cursor:pointer; transition:background-color .16s ease,color .16s ease; }
+.cadence-option:last-child { border-right:0; }
+.cadence-option:hover { background:var(--well); }
+.cadence-option[aria-checked="true"] { background:var(--accent); color:var(--on-accent); font-weight:600; }
+.cadence-option:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+@media (max-width:720px) {
+  .workflow-switch { grid-template-columns:1fr; }
+  .due-row { grid-template-columns:1fr; gap:8px; }
+  .due-row > .row { justify-content:flex-start; }
+  .due-row.is-prompt { grid-template-columns:1fr; }
+  .cadence-quick { justify-self:start; }
+}
+@media (prefers-reduced-motion:reduce) { .workflow-option, .cadence-option { transition:none; } }

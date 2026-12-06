@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from . import context, store
+from . import context, followups, store
 from .ai import AIUnavailable, CompanionTurn, CompareOut, DraftOut, ExtractOut, Gateway
 from .config import Settings
 from .db import Database, now
@@ -75,7 +75,15 @@ def today_view(db: Database, settings: Settings, minutes: int) -> dict:
                     + " ".join(top.reasons[:2])
                     + (f" You left it at: {left}" if left and left != store.STATE_NOTES["suggested"] else ""))
     active = active_session(db)
+    workflow = get_workflow(db)
+    due = followups.due_today(db, today) if workflow == "maintain" else None
+    if due is not None:
+        # A reminder shown in Due Today is not listed again under reminders.
+        merged = {r["reminder_id"] for p in due for r in p["reasons"] if r["kind"] == "reminder"}
+        reminders = [r for r in reminders if r["id"] not in merged]
     return {
+        "workflow": workflow, "due_today": due,
+        "cadence_prompt": followups.cadence_prompt(db) if due == [] else [],
         "minutes": minutes, "greeting": greeting, "days_away": days_away,
         # Only a session the user started on a specific action has a timer.
         "session": active if active and active["focus_action_id"] else None,
@@ -91,6 +99,26 @@ def options_text(db: Database, settings: Settings, minutes: int) -> str:
     view = today_view(db, settings, minutes)
     opts = ([view["recommended"]] if view["recommended"] else []) + view["alternatives"]
     return "\n".join(f"- {o['action']['title']} ({o['action']['state']}): {' '.join(o['reasons'])}" for o in opts)
+
+
+# ---- workflow: Guided (the default) or Maintain ---------------------------------------
+# Kept in the database, not in Settings, so each person's copy (one database each on the web) has its own, and a
+# switch needs no restart. Separate from the user/developer version (Settings.ui_mode, D42).
+
+WORKFLOWS = ("guided", "maintain")
+
+
+def get_workflow(db: Database) -> str:
+    row = db.one("SELECT value FROM kv WHERE key='workflow'")
+    return row["value"] if row and row["value"] in WORKFLOWS else "guided"
+
+
+def set_workflow(db: Database, value: str) -> str:
+    if value not in WORKFLOWS:
+        raise store.RuleError(f"Workflow must be one of: {', '.join(WORKFLOWS)}.")
+    db.run("INSERT INTO kv(key,value) VALUES('workflow',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (value,))
+    db.log("workflow", value)
+    return value
 
 
 # ---- onboarding: scripted, works without AI -------------------------------------------
@@ -137,7 +165,8 @@ def _valid_proposal(p) -> dict | None:
     return None
 
 
-def chat_turn(db: Database, gateway: Gateway, settings: Settings, message: str, import_id: int | None, context_item_id: int | None = None) -> dict:
+def chat_turn(db: Database, gateway: Gateway, settings: Settings, message: str, import_id: int | None, context_item_id: int | None = None,
+              view: str | None = None) -> dict:
     session = ensure_session(db)
     import_row = store.get(db, "imports", import_id) if import_id else None
     previous = db.one("SELECT value FROM kv WHERE key='chat_context_item'")
@@ -147,8 +176,14 @@ def chat_turn(db: Database, gateway: Gateway, settings: Settings, message: str, 
         session = ensure_session(db)
     db.run("INSERT INTO kv(key,value) VALUES('chat_context_item',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (scope,))
     tainted = int(bool(import_row or context_item_id))
+    workflow = get_workflow(db)
+    # D60: the browser names the view; the server builds the rest from the same query Today uses.
+    due = followups.due_today(db, local_today(settings)) if workflow == "maintain" else []
+    # Guided with no view says nothing the prompt doesn't already assume, so it adds no block.
+    screen = context.screen_state(workflow, view, due, context_item_id) if view or workflow == "maintain" else ""
     system, user, meta = context.planning_context(
-        db, session, message, import_row, options_text(db, settings, session["minutes"]), context_item_id)
+        db, session, message, import_row, options_text(db, settings, session["minutes"]), context_item_id,
+        workflow=workflow, screen=screen)
     store.insert(db, "messages", session_id=session["id"], role="user", content=message, has_import=tainted)
     try:
         turn = gateway.call("companion_turn", system, user, CompanionTurn, session_id=session["id"], meta=meta)

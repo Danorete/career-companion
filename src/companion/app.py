@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import services, store, people, coaching, network_imports, encounters, connectors, nudges, nudge_agent, launcher, mailbook, guide
+from . import context, services, store, people, coaching, network_imports, encounters, connectors, nudges, nudge_agent, launcher, mailbook, guide
 from .ai import AIClient, AIUnavailable, CompanionTurn, Gateway, build_client
 from .budget import Budget
 from .config import Settings, default_data_dir
@@ -170,6 +170,7 @@ class ImportIn(In):
 
 class ChatIn(In):
     context_item_id: int | None = None
+    view: Literal[context.SCREEN_VIEWS] | None = None  # the page the user is on (D60); never a list or screen text
     message: str = Field(min_length=1, max_length=4000)
     import_id: int | None = None
 
@@ -340,6 +341,14 @@ class DismissIn(In):
     scope: Literal["event", "person"] = "event"
 
 
+class CadenceIn(In):
+    every_days: Literal[14, 30, 60] | None  # required: send null to turn it off
+
+
+class WorkflowIn(In):
+    workflow: Literal["guided", "maintain"]
+
+
 class WipeIn(In):
     confirm: Literal["DELETE EVERYTHING"]
 
@@ -458,7 +467,8 @@ def create_app(settings: Settings, ai_client: AIClient | None = None, calendar=N
 
     @app.get("/api/bootstrap")
     def bootstrap(request: Request) -> dict:
-        return {"demo": bool(db.one("SELECT 1 FROM kv WHERE key='demo_mode' AND value='1'")), "ui_mode": settings.ui_mode, "calendar": calendar_status(),
+        return {"demo": bool(db.one("SELECT 1 FROM kv WHERE key='demo_mode' AND value='1'")), "ui_mode": settings.ui_mode,
+                "workflow": services.get_workflow(db), "calendar": calendar_status(),
                 "hosted": settings.hosted, "csrf": csrf_of(request), "ai": gateway.availability(),
                 "budget": budget.status(), "onboarding": services.onboarding_state(db),
                 "setup": services.setup_progress(db), "journey": services.journey(db),
@@ -494,7 +504,7 @@ def create_app(settings: Settings, ai_client: AIClient | None = None, calendar=N
             need("imports", body.import_id)
         if body.context_item_id:
             need("items", body.context_item_id)
-        return services.chat_turn(db, gateway, settings, body.message, body.import_id, body.context_item_id)
+        return services.chat_turn(db, gateway, settings, body.message, body.import_id, body.context_item_id, body.view)
 
     @app.get("/api/proposals")
     def proposals() -> list[dict]:
@@ -637,6 +647,10 @@ def create_app(settings: Settings, ai_client: AIClient | None = None, calendar=N
         services.mark_oriented(db)
         return services.journey(db)
 
+    @app.put("/api/settings/workflow")
+    def workflow_set(body: WorkflowIn) -> dict:
+        return {"workflow": services.set_workflow(db, body.workflow)}
+
     # One local unfinished recap; never used as coaching memory or drafting context.
     @app.get("/api/workspace/quicklog")
     def quicklog_workspace() -> dict:
@@ -700,6 +714,10 @@ def create_app(settings: Settings, ai_client: AIClient | None = None, calendar=N
     @app.put("/api/people/{pid}")
     def person_edit(pid: int, body: PersonIn) -> dict:
         return people.save_person(db, pid, body.model_dump())
+
+    @app.put("/api/people/{pid}/cadence")
+    def person_cadence(pid: int, body: CadenceIn) -> dict:
+        return people.set_cadence(db, pid, body.every_days, services.local_today(settings))
 
     @app.post("/api/guide/connection")
     def guide_save(body: GuideIn) -> dict:

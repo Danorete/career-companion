@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 9
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -210,6 +210,13 @@ class Database:
                             ("interaction_id", "INTEGER REFERENCES interactions(id) ON DELETE SET NULL")):
             if column not in have:
                 self.conn.execute(f"ALTER TABLE encounter_candidates ADD COLUMN {column} {ddl}")
+        # Version 9: a follow-up cadence per person (the Maintain workflow). No cadence is set on existing rows.
+        # The due date is never stored: it is worked out from the last conversation or cadence_set_at.
+        have = {r["name"] for r in self.conn.execute("PRAGMA table_info(items)")}
+        for column, ddl in (("follow_up_every_days", "INTEGER CHECK (follow_up_every_days IN (14, 30, 60))"),
+                            ("cadence_set_at", "TEXT")):
+            if column not in have:
+                self.conn.execute(f"ALTER TABLE items ADD COLUMN {column} {ddl}")
 
     def q(self, sql: str, params: tuple | list = ()) -> list[dict[str, Any]]:
         with self.lock:

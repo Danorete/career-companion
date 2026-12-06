@@ -1,10 +1,8 @@
 {
   "3": "app.js",
-  "5": "test_security.py",
   "6": "Database",
   "7": "test_workflows.py",
   "10": "network_imports.py",
-  "12": "CLAUDE.md",
   "13": "CLAUDE.md",
   "14": "career-companion",
   "15": "login.js",
@@ -12,15 +10,9 @@
   "17": "Web Interface Guidelines",
   "18": "chrome-devtools",
   "19": "Progress",
-  "25": "test_network_imports.py",
   "26": "Link",
-  "28": "test_people.py",
   "31": "link-guide.js",
   "37": "Connection Studio design pass",
   "40": "Link — handoff",
-  "43": "Guidance",
-  "46": "test_conversation_scope.py",
-  "49": "test_live_readiness.py",
-  "50": "test_passage_suggestions.py",
-  "52": "test_record_context.py"
+  "43": "Guidance"
 }
